@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\renewcommand{\notenumber}{18}
+
+\title{Degree-two Siegel theta series, lattice simplices,\\ Hurwitz multipoles and Ramanujan's $\tau$ function}
+\author{Richard Morley-Smith}
+\date{Note 18 \quad November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Moving from one vector on a lattice to a pair $(u, v)$ elevates degree-one theta series to degree-two Siegel theta series indexed by $2\times 2$ Gram matrices $T = \bigl(\begin{smallmatrix}a & b \\ b & c\end{smallmatrix}\bigr)$, whose determinant $ac - b^2$ is four times the squared area of the triangle $(0, u, v)$.
+Over $\Z[i]$, the degree-two representation count $r_{\Z[i]}^{(2)}(T)$ vanishes unless $\det T = d^2$, where it equals Gauss's signed divisor count of $b \pm id$; averaging over $\mathrm{GL}_2(\Z)$ orbits reduces the Koecher--Maass triangle Dirichlet series to $\zeta(2s)\zeta(2s-1)$, tying sublattice geometry directly to Dedekind's $\psi(d)$ and Euler's $\varphi(d)$.
+At $z = i$, the multipole lattice sums $G_{4k}(\Z[i]) = \sum'(a+bi)^{-4k}$ form an elliptic Bernoulli tower $\bigl((2\varpi)^{4k}/(4k)!\bigr) E_k$ whose weight-$12$ member $G_{12} = 2\varpi^{12}/53625$ cancels the irregular prime $691$ against $\zeta(12)$, pairing naturally with $\Delta(i) = \varpi^{12}/(64\pi^{12})$ and Ramanujan's $\tau(n)^2$ Rankin--Selberg identity $\bigl(\sum \tau(n)^2 n^{-s}\bigr)\zeta(2s-22) = \zeta(s-11)^2 L(s, \mathrm{Sym}^2\Delta)$.
+\end{abstract}
+
+\section{Degree-two theta series, triangle area and Gaussian divisors}
+
+Let $L \subset \R^2$ be a planar lattice. In degree one, $\theta_L(z) = \sum_{v \in L} e^{\pi i \|v\|^2 z}$ records single-vector lengths and produces Epstein zeta functions $Z_L(s)$ (notes~14--16).
+In degree two, $\Theta_L^{(2)}(Z) = \sum_{(u,v) \in L^2} e^{\pi i\,\mathrm{tr}(G(u,v) Z)}$ for $Z$ in the Siegel upper half-space $\mathbb{H}_2$ (proved modular for even unimodular lattices in \leanpath{TauTrack/SiegelTheta}) is indexed by symmetric positive semi-definite $2 \times 2$ matrices
+\[
+  T = \begin{pmatrix} a & b \\ b & c \end{pmatrix} = \begin{pmatrix} \|u\|^2 & \langle u, v\rangle \\ \langle u, v\rangle & \|v\|^2 \end{pmatrix},
+  \qquad \det T = ac - b^2 = \bigl(2\,\mathrm{Area}(0, u, v)\bigr)^2.
+\]
+For $L = \Z[i]$, multiplying $\bar{u}$ by $v$ gives $\bar{u} v = \langle u, v\rangle + i(u_1 v_2 - u_2 v_1)$, while $\|u\|^2\|v\|^2 - \langle u, v\rangle^2 = (u_1 v_2 - u_2 v_1)^2$ (\formal, \leanpath{MorleySmithFormal/SiegelSimplexArea}, theorems \texttt{gram\_det\_eq\_sq\_area} and \texttt{conjMul\_eq\_inner\_area}).
+
+\begin{derivation}[Gaussian divisor theorem for pairs in {$\Z[i]$}]\label{d:siegel2}
+Write $r_{\Z[i]}^{(2)}(T)$ for the number of pairs $(u, v) \in \Z[i]^2$ with Gram matrix $T = \bigl(\begin{smallmatrix}a & b \\ b & c\end{smallmatrix}\bigr)$ ($a > 0$).
+If $ac - b^2$ is not an integer square, no pair $(u, v)$ exists ($r_{\Z[i]}^{(2)}(T) = 0$).
+If $ac - b^2 = d^2$ ($d \ge 0$), putting $\gamma = \bar{u}$ turns $\bar{u}v = b \pm id$ with $N(\gamma) = a$ into exact Gaussian divisibility (\texttt{conj\_dvd\_imp\_gram}):
+\[
+  r_{\Z[i]}^{(2)}(T) \;=\; \sum_{\delta \in S(d)} \#\bigl\{\gamma \in \Z[i] : N(\gamma) = a,\ \gamma \mid (b + i\delta)\bigr\},
+\]
+where $S(0) = \{0\}$ and $S(d) = \{d, -d\}$ for $d \ge 1$.
+\end{derivation}
+
+Direct enumeration over all $3281$ positive semi-definite integer matrices with $1 \le a, c \le 15$ finds $248$ active ($r > 0$) and $3033$ silent triangles with zero mismatches.
+At $\det T = 9$ (triangle area $3/2$), the sheared triangle $T = \bigl(\begin{smallmatrix}2 & 1 \\ 1 & 5\end{smallmatrix}\bigr)$ occurs $8$ times, whereas $T = \bigl(\begin{smallmatrix}3 & 0 \\ 0 & 3\end{smallmatrix}\bigr)$ cannot be realised in $\Z[i]$ ($r = 0$) because $3$ is inert modulo $4$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{siegel-triangles}
+\caption{Left: Koecher--Maass orbit sum $\sum r_{\Z[i]}^{(2)}(T)/|\mathrm{Aut}(T)| = \sigma_1(d)$ over $\mathrm{GL}_2(\Z)$-reduced triangle Gram matrices of area $d/2$ ($1 \le d \le 25$), together with the number of reduced matrix classes at $\det T = d^2$. Right: sublattice index functions $\sigma_1(d)$ (all sublattices), Dedekind's $\psi_{\mathrm{Ded}}(d) = [\SL_2(\Z) : \Gamma_0(d)]$ (cyclic sublattices), and Euler's $\varphi(d)$ (primitive directions).}
+\label{f:siegel}
+\end{figure}
+
+\section{The Koecher--Maass triangle zeta, Dedekind's $\psi$ and Euler's $\varphi$}
+
+Grouping pairs $(u, v)$ modulo $\mathrm{GL}_2(\Z)$ basis changes extracts the orbital Dirichlet series (Koecher--Maass type) of all sublattices $\Z u + \Z v \subseteq \Z[i]$ of index $d$:
+\[
+  \sum_{\substack{[T]\ \text{reduced} \\ \det T = d^2}} \frac{r_{\Z[i]}^{(2)}(T)}{|\mathrm{Aut}_{\mathrm{GL}_2(\Z)}(T)|} \;=\; \sigma_1(d)
+  \qquad (1 \le d \le 25,\ \text{verified identically}).
+\]
+Replacing all index-$d$ sublattices by cyclic (primitive-generator) sublattices and primitive residues isolates Dedekind's $\psi_{\mathrm{Ded}}(d) = d\prod_{p\mid d}(1 + 1/p) = [\SL_2(\Z):\Gamma_0(d)]$ and Euler's totient $\varphi(d)$:
+\[
+  \sum_{d\ge 1} \frac{\sigma_1(d)}{d^{2s}} = \zeta(2s)\zeta(2s-1),\qquad
+  \sum_{d\ge 1} \frac{\psi_{\mathrm{Ded}}(d)}{d^{2s}} = \frac{\zeta(2s)\zeta(2s-1)}{\zeta(4s)},\qquad
+  \sum_{d\ge 1} \frac{\varphi(d)}{d^{2s}} = \frac{\zeta(2s-1)}{\zeta(2s)}.
+\]
+Direct summation to $d = 800$ at $s = 2$ matches $\zeta(4)\zeta(3) = 1.301014$, $\zeta(4)\zeta(3)/\zeta(8) = 1.295731$, and $\zeta(3)/\zeta(4) = 1.110627$ to within $2\times 10^{-6}$, while exact Dirichlet convolutions confirm $\psi_{\mathrm{Ded}}(n) = \sum_{k^2 \mid n}\mu(k)\sigma_1(n/k^2)$ and $\varphi(n) = \sum_{d \mid n} \mu(d)(n/d)$ for every $n < 250$ (Figure~\ref{f:siegel}).
+
+\section{Hurwitz's multipole tower on $\Z[i]$ and the $691$ cancellation}
+
+Note~17 evaluated the first $D_4$-invariant two-dimensional crystal-field multipole $G_4(\Z[i]) = \varpi^4/15$, where $\varpi = \Gamma(1/4)^2/(2\sqrt{2\pi})$ is the lemniscate constant.
+Hurwitz~\cite{Hurwitz} showed that the entire multipole tower $G_{4k}(\Z[i]) := \sum'_{(a,b)\neq(0,0)} (a+bi)^{-4k}$ ($k \ge 1$) evaluates via elliptic Bernoulli-like rationals $E_k$:
+\[
+  G_{4k}(\Z[i]) \;=\; 2\,\zeta(4k)\,E_{4k}(i) \;=\; \frac{(2\varpi)^{4k}}{(4k)!}\,E_k.
+\]
+Using modular Eisenstein series $E_{4k}(i)$ ($k = 1, 2, 3, 4$) verifies $30+$ digit agreement with
+\[
+  G_4 = \frac{(2\varpi)^4}{4!}\cdot\frac{1}{10} = 3.151212002154,\qquad
+  G_8 = \frac{(2\varpi)^8}{8!}\cdot\frac{3}{10} = 4.255773035365,
+\]
+\[
+  G_{12} = \frac{(2\varpi)^{12}}{12!}\cdot\frac{567}{130} = 3.938849012828,\qquad
+  G_{16} = \frac{(2\varpi)^{16}}{16!}\cdot\frac{43659}{170} = 4.015695033025,
+\]
+Just as $\zeta(4) = \pi^4/90$ governs Planck's radiation law in $3+1$ dimensions (note~03), the Hurwitz numbers $E_k$ govern multipole electrostatics on $\Z[i]$ at arbitrary angular spin $4k$.
+
+\begin{derivation}[cancellation of $691$ and $\Delta(i)$]\label{d:hurwitz691}
+At weight $12$, $\zeta(12) = \frac{691\,\pi^{12}}{638512875}$ carries the numerator prime $691$ that forces Ramanujan's congruence $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$ (\leanpath{MorleySmithFormal/RamanujanCongruences} and \leanpath{TauTrack/RamanujanTau}).
+Because $E_6(i) = 0$ and $E_4(i) = 3(\varpi/\pi)^4$, the modular discriminant $\Delta = (E_4^3 - E_6^2)/1728$ satisfies
+\[
+  \Delta(i) \;=\; \frac{E_4(i)^3}{1728} \;=\; \frac{\varpi^{12}}{64\,\pi^{12}} \;=\; 0.00178536985064.
+\]
+Meanwhile $E_{12}(i)$ has rational prefactor $\frac{441}{691}\cdot 27\frac{\varpi^{12}}{\pi^{12}}$, cancelling $691$ identically in $G_{12} = 2\zeta(12)E_{12}(i) = \frac{2\varpi^{12}}{53625}$.
+\end{derivation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{ramanujan-rankin}
+\caption{Left: the first four Hurwitz multipole lattice sums $G_{4k}(\Z[i])$ ($k=1,2,3,4$) on the square lattice with exact Hurwitz coefficients $E_k = 1/10, 3/10, 567/130, 43659/170$. Right: normalised Ramanujan eigenvalues $\tau(p)/(2p^{11/2})$ for primes $p \le 241$ inside the Deligne--Ramanujan bound $[-1, 1]$.}
+\label{f:rankin}
+\end{figure}
+
+\section{Ramanujan's $\tau(n)^2$ Dirichlet series and $\zeta(s)$}
+
+For $\Delta(z) = \sum_{n=1}^\infty \tau(n)q^n = q\prod_{m\ge 1}(1-q^m)^{24}$, the multiplicative recurrence $\tau(p^{r+1}) = \tau(p)\tau(p^r) - p^{11}\tau(p^{r-1})$ (already formalised in \leanpath{TauTrack/RamanujanTau}) induces a degree-$4$ Euler factor for the squares $\tau(n)^2$~\cite{Ramanujan}:
+\[
+  \sum_{r=0}^\infty \tau(p^r)^2 X^r \;=\; \frac{1 + p^{11} X}{(1 - p^{11} X)\bigl(1 - (\tau(p)^2 - 2p^{11})X + p^{22} X^2\bigr)}.
+\]
+The Lean identities \texttt{hecke\_sq\_euler\_cancel} and \texttt{hecke\_sq\_recurrence} (\leanpath{MorleySmithFormal/SiegelSimplexArea}) verify this three-term recurrence and the identity $(1 - p^{11}X)(1 + p^{11}X) = 1 - p^{22}X^2$, giving Ramanujan's global identity~\cite{Rankin}:
+\[
+  \left(\sum_{m=1}^\infty \frac{\tau(m)^2}{m^s}\right)\zeta(2s - 22)
+  \;=\; \zeta(s - 11)^2\, L(s, \mathrm{Sym}^2 \Delta).
+\]
+Direct Dirichlet coefficient expansion confirms exact equality for all $1 \le n \le 250$ (alongside $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$; Figure~\ref{f:rankin}).
+
+The reciprocal $q/\Delta(z) = \prod_{m\ge 1}(1-q^m)^{-24} = \sum_{k\ge 0} p_{24}(k)q^k$ counts $24$-coloured partitions ($p_{24}(1)=24$, $p_{24}(2)=324$, $p_{24}(k)>0$), satisfying $\sum_{j=0}^k p_{24}(j)\tau(k+1-j) = \delta_{k,0}$ ($k \le 60$).
+Whereas $p_{24}(k)$ grows positively like $e^{4\pi\sqrt{k}}$, $\Delta(z)/q = \prod_{m\ge 1}(1-q^m)^{24}$ is an alternating sum; Dyson's $A_4$ identity~\cite{DysonTau} expresses $\tau(n)$ directly via an antisymmetric Vandermonde determinant (verified for $1 \le n \le 30$),
+\[
+  \tau(n) \;=\; \frac{1}{1!\,2!\,3!\,4!} \sum_{\substack{x \in \Z^5,\; \sum x_i = 0\\ x_i \equiv i \pmod{5},\; \sum x_i^2 = 10n}} \;\prod_{1 \le i < j \le 5} (x_i - x_j).
+\]
+
+\begin{physical}
+Stepping from vector norms (degree $1$) to Gram matrices $T = \bigl(\begin{smallmatrix}\|u\|^2 & \langle u,v\rangle \\ \langle u,v\rangle & \|v\|^2\end{smallmatrix}\bigr)$ (degree $2$) replaces single-particle energies with two-body pair correlations and triangle areas $\frac{1}{2}\sqrt{\det T}$.
+For $\Delta$, $q/\Delta(q) = \prod(1-q^m)^{-24}$ is the partition function of $24$ free bosonic oscillator towers (arbitrary occupation, no sign cancellation), whereas $\Delta(q)/q = \prod(1-q^m)^{24}$ is its alternating fermionic/ghost reciprocal ($(1-q^m)$ weighting occupation $0$ against $1$), mirroring the Dirichlet reciprocity between $\zeta(s)$ and $\sum\mu(n)n^{-s}$ in the primon gas and explaining why $\tau(n)$ oscillates inside $|\tau(p)| \le 2p^{11/2}$.
+Rankin--Selberg squaring $\sum \tau(n)^2 n^{-s}$ then computes the squared norm of this eigenmode, linking $\Delta$ back to $\zeta(s - 11)$ and $\zeta(2s - 22)$.
+\end{physical}
+
+\section{Scope}
+
+The Gram-determinant/area theorem, Gaussian divisor pair reconstruction, and local $\tau(p^r)^2$ recurrence algebra are proved formally in Lean; degree-2 theta enumerations ($3281$ matrices), Koecher--Maass orbit sums ($d\le 25$), Hurwitz multipoles ($30+$ digits), the $\tau(n)^2$ Dirichlet identity ($n\le 250$), $p_{24}$ reciprocity ($k\le 60$), and Dyson's Vandermonde formula ($n\le 30$) are verified numerically.
+
+\section*{Status of the statements}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement & Grade\\
+\midrule
+Gram determinant = squared double area, conjugate product duality, pair reconstruction, and $\tau(p^r)^2$ recurrence identities (\leanpath{MorleySmithFormal/SiegelSimplexArea}) & \gradeLean, \gradeComputed\\
+Derivation~\ref{d:siegel2}: degree-two theta of $\Z[i]$ vs.\ Gaussian divisor counts ($3281$ matrices) & \gradeClassical, \gradeComputed\\
+Koecher--Maass orbit sum ($\sigma_1$), Dedekind $\psi_{\mathrm{Ded}}$ and Euler $\varphi$ Dirichlet series & \gradeClassical, \gradeComputed\\
+Hurwitz multipole tower $G_{4k}(\Z[i])$ ($k=1,\dots,4$) and Derivation~\ref{d:hurwitz691} ($691$ cancellation, $\Delta(i)$) & \gradeClassical, \gradeComputed\\
+Ramanujan's $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$, $(\sum \tau(m)^2 m^{-s})\zeta(2s-22) = \zeta(s-11)^2 L(s,\mathrm{Sym}^2\Delta)$ ($n \le 250$), $p_{24}$ Cauchy reciprocity ($k \le 60$), and Dyson's Vandermonde sum ($n \le 30$) & \gradeClassical, \gradeComputed\\
+Simplicial area / two-body correlation reading and $1/\Delta$ bosonic vs.\ $\Delta$ alternating oscillator reading & \gradePhysics\\
+\bottomrule
+\end{tabular}
+\end{center}
+\gradelegend
+
+\begin{sloppypar}\noindent
+All checks are in \script{siegel\_simplices\_hurwitz.py}.
+\end{sloppypar}
+
+\begin{thebibliography}{99}\small
+\bibitem{DysonTau} F.~J. Dyson, Missed opportunities, \emph{Bull.\ Amer.\ Math.\ Soc.} 78 (1972), 635--652.
+\bibitem{Gauss} C.~F. Gauss, \emph{Disquisitiones Arithmeticae}, Fleischer, Leipzig, 1801.
+\bibitem{Hurwitz} A.~Hurwitz, \"Uber die Entwicklungskoeffizienten der lemniskatischen Funktionen, \emph{Math. Ann.} 51 (1899), 196--226.
+\bibitem{Koecher} M.~Koecher, \"Uber Dirichlet-Reihen mit Funktionalgleichung, \emph{J. Reine Angew. Math.} 192 (1953), 1--23.
+\bibitem{Ramanujan} S.~Ramanujan, On certain arithmetical functions, \emph{Trans. Cambridge Philos. Soc.} 22 (1916), 159--184.
+\bibitem{Rankin} R.~A. Rankin, Contributions to the theory of Ramanujan's function $\tau(n)$ and similar arithmetical functions. I, II, \emph{Proc. Cambridge Philos. Soc.} 35 (1939), 351--372.
+\bibitem{ZagierSiegel} D.~Zagier, \emph{The 1-2-3 of Modular Forms}, Springer, 2008.
+\end{thebibliography}
+
+\end{document}

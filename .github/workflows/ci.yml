@@ -33,6 +33,7 @@ jobs:
       - uses: xu-cheng/latex-action@v3
         with:
           root_file: |
+            notes/00-overview-and-bridges/overview-and-bridges.tex
             notes/01-twelve-tones/twelve-tones.tex
             notes/02-characters-and-waves/characters-and-waves.tex
             notes/03-light/light.tex
@@ -46,6 +47,12 @@ jobs:
             notes/11-four-relations/four-relations.tex
             notes/12-lattice-divergence/lattice-divergence.tex
             notes/13-speed-spread-swirl/speed-spread-swirl.tex
+            notes/14-lattice-stability/lattice-stability.tex
+            notes/15-ionic-crystals/ionic-crystals.tex
+            notes/16-class-group-lfunctions/class-group-lfunctions.tex
+            notes/17-hecke-and-periods/hecke-and-periods.tex
+            notes/18-siegel-simplices-hurwitz/siegel-simplices-hurwitz.tex
+            notes/19-fermat-motives-and-simplices/fermat-motives-and-simplices.tex
           work_in_root_file_dir: true
       - name: Collect the PDFs
         run: |

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\renewcommand{\notenumber}{14}
+
+\title{Lattice energy, Epstein zeta functions\\ and equilibrium shapes}
+\author{Richard Morley-Smith}
+\date{Note 14 \quad November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+A two-dimensional lattice of unit covolume is parameterised up to rotation by a point $z = x+iy$ of the upper half-plane, and its pair-interaction energy under an inverse-power potential is its Epstein zeta function $Z(z,s) = \sum' y^s/|mz+n|^{2s}$.
+Its modular invariance comes from the normalised Gram matrix $M(z)$ of note~12, and its analytic continuation comes from the heat trace $\Theta_z(t)$ by Ewald splitting.
+At the nine imaginary quadratic fields of class number one, $Z(z_D,s)$ factors as $w_D(\sqrt{|D|}/2)^s\,\zeta(s)\,L(s,\chi_D)$, and the hexagonal lattice $z = \rho$ gives the smallest value across all nine on $Z(z,\tfrac12)$, the Kronecker limit constant $c(z)$, $Z(z,2)$, $Z(z,3)$, and the heat trace $\Theta_z(1)$.
+Invariance under the stabilisers of $i$ and $\rho$ forces the gradient of any smooth $\SL(2,\Z)$-invariant function to vanish at both elliptic points, while the order-3 rotational symmetry at $\rho$ forces the Hessian to be a scalar multiple of the identity, positive definite because $\Delta_{\mathrm{hyp}} Z = s(s-1)Z > 0$ for every $s>0$; these differential constraints are proved in Lean.
+By Montgomery's theorem on $\Theta_z(t)$ and the theorem of Rankin, Cassels, Ennola and Diananda on $Z(z,s)$, the hexagonal lattice is the unique global minimum at every $t>0$ and $s>0$, governing both two-dimensional Wigner crystals ($s=\tfrac12$) and Abrikosov vortex lattices ($\Theta_z(1)$), whereas the square lattice $i$ is a stationary saddle point.
+In dimensions $4, 8, 16$ and $24$ at unit covolume, $D_4$, $E_8$, $E_8\oplus E_8$ (and $D_{16}^+$) and the Leech lattice $\Lambda_{24}$ likewise lie strictly below $\Z^d$; in dimension $24$, the shell counts of $\Lambda_{24}$ are governed by $\sigma_{11}(n)-\tau(n)$, pairing $\zeta(s)\zeta(s-11)$ with Ramanujan's $L(\Delta,s)$.
+\end{abstract}
+
+\section{The Epstein zeta function of a plane lattice}
+
+Let $z = x+iy\in\HH$, and rescale $\Z+\Z z$ by $y^{-1/2}$ so that the lattice $\Lambda_z = y^{-1/2}(\Z+\Z z)$ has covolume one.
+The squared length of a vector $y^{-1/2}(mz+n)\in\Lambda_z$ is the quadratic form
+\[
+  Q_z(m,n) = \frac{|mz+n|^2}{y} = \frac{(mx+n)^2}{y}+m^2y = (m,n)\,M(z)\,(m,n)^{\mathsf T},
+\]
+with $M(z)$ the normalised Gram matrix of note~12.
+Under $\gamma = \left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL(2,\Z)$, $\gamma M(z)\gamma^{\mathsf T} = M(\gamma z)$ gives $Q_{\gamma z}(m,n) = Q_z(ma+nc,\,mb+nd)$, a bijection on $\Z^2\setminus\{0\}$; this transformation is proved in Lean (\formal, \leanpath{MorleySmithFormal/EllipticStationarity}).
+
+\begin{derivation}[Epstein zeta function, functional equation and Kronecker limit]\label{d:epstein}
+For $\mathrm{Re}\,s > 1$, the Epstein zeta function of $\Lambda_z$ is
+\[
+  Z(z,s) = \sum_{(m,n)\ne(0,0)} Q_z(m,n)^{-s} = \sum_{(m,n)\ne(0,0)}\frac{y^s}{|mz+n|^{2s}}.
+\]
+Let $\Theta_z(t) = \sum_{m,n\in\Z} e^{-\pi t\,Q_z(m,n)}$ for $t>0$.
+Poisson summation on $\Lambda_z = \Lambda_z^*$ (after a quarter-turn) gives $\Theta_z(t) = t^{-1}\Theta_z(1/t)$, so the completed function $\xi(z,s) = \pi^{-s}\Gamma(s)Z(z,s)$ has the representation
+\[
+  \xi(z,s) = -\frac{1}{s}-\frac{1}{1-s} + \sum_{(m,n)\ne(0,0)}\Bigl(\Gamma(s,\pi Q_z)(\pi Q_z)^{-s}+\Gamma(1-s,\pi Q_z)(\pi Q_z)^{s-1}\Bigr),
+\]
+which continues $Z(z,s)$ meromorphically to $\C$ with a single simple pole at $s=1$ of residue $\pi$, and satisfies $\xi(z,s) = \xi(z,1-s)$ and $Z(\gamma z,s) = Z(z,s)$ for all $\gamma\in\SL(2,\Z)$ \cite{Iwaniec}.
+Near $s = 1$, Kronecker's first limit formula reads
+\[
+  Z(z,s) = \frac{\pi}{s-1}+c(z)+O(s-1),\qquad c(z) = 2\pi\Bigl(\gamma_E-\log 2-\log\bigl(\sqrt{y}\,|\eta(z)|^2\bigr)\Bigr),
+\]
+where $\gamma_E$ is Euler's constant \cite{Iwaniec}.
+In the hyperbolic Laplacian $\Delta_{\mathrm{hyp}} = y^2(\partial_x^2+\partial_y^2)$, $Z(z,s)$ is an eigenfunction,
+\[
+  \Delta_{\mathrm{hyp}}Z(z,s) = s(s-1)\,Z(z,s),\qquad \Delta_{\mathrm{hyp}}c(z) = \pi .
+\]
+\end{derivation}
+
+\noindent
+The last identity follows by differentiating $Q_z(m,n)^{-s}$ under the sum and passing to the residue at $s=1$: $\Delta_{\mathrm{hyp}}c(z) = \lim_{s\to1} s(s-1)\bigl(\pi/(s-1)+c(z)\bigr) = \pi$.
+The script \script{lattice\_stability.py} checks the functional equation to relative error $1.7\times 10^{-31}$, invariance under 50 random words in $\SL(2,\Z)$ and reflection $z\mapsto-\bar z$ to $2.4\times 10^{-30}$, Kronecker's limit formula at $i$, $\rho$ and $0.23+1.37i$ to $1.3\times 10^{-15}$, and the eigenvalue equation $\Delta_{\mathrm{hyp}}Z = s(s-1)Z$ at $s = \tfrac12, 2, 3$ to $1.5\times 10^{-13}$.
+
+\physical
+When particles on the sites of $\Lambda_z$ interact via the pair potential $r^{-2s}$, $Z(z,s)$ is twice the lattice sum of the potential energy per particle at unit number density (for $s>1$ directly, and for $s=\tfrac12$ by analytic continuation with a neutralising background).
+Equivalently, $\Theta_z(t)$ is the trace of the heat kernel on the flat torus $\R^2/\Lambda_z$ at diffusion time $t/(4\pi)$ (notes~07 and~13).
+The functional equation pairs the long-range tail in space with the short-time heat trace on the dual lattice, which is Ewald summation.
+
+\section{The nine class-number-one lattices}
+
+For each of the nine imaginary quadratic fields $\Q(\sqrt D)$ of class number one ($D = -3,-4,-7,-8,-11,-19,-43,-67,-163$, note~02), the ring of integers $\mathcal O_D$ rescaled to unit covolume corresponds to the point $z_D = \tfrac12 i\sqrt{|D|}$ when $4\mid D$ and $z_D = -\tfrac12+\tfrac12 i\sqrt{|D|}$ when $D\equiv1\pmod4$.
+Since $Z_{\mathcal O_D}(s) = w_D\,\zeta(s)\,L(s,\chi_D)$ (note~02) and $\mathcal O_D$ has covolume $\tfrac12\sqrt{|D|}$, normalising to unit area multiplies $Z_{\mathcal O_D}(s)$ by $(\sqrt{|D|}/2)^s$.
+
+\begin{derivation}[Epstein zeta at class number one]\label{d:heegner}
+For every $D$ with $h(D) = 1$,
+\[
+  Z(z_D,s) = w_D\,\Bigl(\frac{\sqrt{|D|}}{2}\Bigr)^s\zeta(s)\,L(s,\chi_D).
+\]
+\end{derivation}
+
+\noindent
+The script checks this factorisation across all nine fields at $s = \tfrac12$, $2$ and $3$ to relative error $2.7\times 10^{-30}$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$ & $Z(z_D,\tfrac12)$ & $c(z_D)$ & $Z(z_D,2)$ & $Z(z_D,3)$ & $\Theta_{z_D}(1)$\\
+\midrule
+$-3$ ($\rho$) & $-3.9210316$ & $2.518477$ & $5.783359$ & $4.141257$ & $1.159595$\\
+$-4$ ($i$)    & $-3.9002649$ & $2.584982$ & $6.026812$ & $4.658914$ & $1.180341$\\
+$-7$          & $-3.8517165$ & $2.741540$ & $6.631945$ & $6.085112$ & $1.221131$\\
+$-8$          & $-3.8221244$ & $2.837103$ & $7.005670$ & $6.988370$ & $1.245815$\\
+$-11$         & $-3.7294768$ & $3.137816$ & $8.228725$ & $10.164902$ & $1.315742$\\
+$-19$         & $-3.4685211$ & $3.994140$ & $12.014742$ & $21.578126$ & $1.482565$\\
+$-43$         & $-2.7753164$ & $6.327642$ & $24.421732$ & $71.942294$ & $1.810967$\\
+$-67$         & $-2.2035295$ & $8.308817$ & $37.180543$ & $139.628336$ & $2.023058$\\
+$-163$        & $-0.5057223$ & $14.449035$ & $88.800920$ & $529.344050$ & $2.526573$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\physical
+At fixed density, all five quantities increase monotonically with $|D|$ across the nine rings: the hexagonal lattice $D=-3$ has the lowest energy and heat trace, followed by the square lattice $D=-4$, and increasingly elongated lattices pay progressively higher energy.
+For $D=-4$ and $s=\tfrac12$, $Z(i,\tfrac12) = 4\zeta(\tfrac12)L(\tfrac12,\chi_{-4})$ has the same $L$-value product as the square ionic Madelung constant of note~02, without the alternating sign.
+
+\section{Stationarity and stability at the elliptic points}
+
+Why are $i$ and $\rho$ stationary points of $Z(z,s)$ and $\Theta_z(t)$, and why does $\rho$ sit at a minimum while $i$ sits at a saddle?
+Both questions are answered by the stabilisers of $i$ and $\rho$ in $\SL(2,\Z)$ (note~01).
+
+\begin{derivation}[stationarity and Hessian symmetry at $i$ and $\rho$]\label{d:stationarity}
+Let $f\colon\HH\to\R$ be differentiable and $\SL(2,\Z)$-invariant.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Zero gradient.} Near $i$, $S(z) = -1/z$ fixes $i$ with derivative $S'(i) = -1\ne 1$; near $\rho$, $ST(z) = -1/(z+1)$ fixes $\rho$ with derivative $(ST)'(\rho) = (\rho+1)^{-2} = -\rho^2\ne 1$.
+By the chain rule, $df_{z_0}\circ g'(z_0) = df_{z_0}$ forces $df_{z_0} = 0$ at both $z_0 = i$ and $z_0 = \rho$.
+\item \emph{Isotropic minimum at $\rho$.} Near $\rho$, $(ST)'(\rho) = e^{-2\pi i/3}$ acts on the tangent plane as a rotation by $2\pi/3$.
+The only symmetric $2\times2$ matrices invariant under rotation by $2\pi/3$ are scalar multiples of the identity ($H_{xx} = H_{yy}$, $H_{xy} = 0$).
+For $Z(z,s)$ with $y_\rho^2 = \tfrac34$, the eigenvalue equation of Derivation~\ref{d:epstein} therefore fixes
+\[
+  Z_{xx}(\rho,s) = Z_{yy}(\rho,s) = \frac{2}{3}\,s(s-1)\,Z(\rho,s),\qquad Z_{xy}(\rho,s) = 0,
+\]
+and similarly $c_{xx}(\rho) = c_{yy}(\rho) = \tfrac23\pi$.
+For $s>1$, $s(s-1)>0$ and $Z(\rho,s)>0$; for $0<s<1$, $s(s-1)<0$ and $Z(\rho,s)<0$; in both ranges the product is positive, so $\rho$ is an isotropic strict local minimum for every $s>0$.
+\item \emph{Saddle at $i$.} At $i$, $S'(i) = -1$ acts on the tangent plane as $-I$, which leaves every $2\times 2$ Hessian invariant; combined with reflection $z\mapsto-\bar z$ it forces $H_{xy}=0$ while allowing $H_{xx}\ne H_{yy}$.
+Thus $\Delta_{\mathrm{hyp}}Z(i,s) = s(s-1)Z(i,s) > 0$ forces only $Z_{xx}(i,s)+Z_{yy}(i,s) > 0$, permitting a saddle ($Z_{xx}<0<Z_{yy}$).
+\end{enumerate}
+\end{derivation}
+
+\noindent
+All algebraic and differential-calculus parts of Derivation~\ref{d:stationarity}---the fixed points $S\cdot i = i$ and $ST\cdot\rho = \rho$, the general chain-rule vanishing theorem for any Möbius fixed point with multiplier $\alpha\ne1$, its applications at $i$ and $\rho$, the isotropy of any symmetric $2\times2$ matrix invariant under rotation by $2\pi/3$, and the invariance of diagonal matrices under $-I$ and reflection---are proved in Lean (\formal, \leanpath{MorleySmithFormal/EllipticStationarity}).
+The script checks the gradients ($<10^{-11}$) and Hessians numerically for $Z(z,\tfrac12)$, $c(z)$, $Z(z,2)$, $Z(z,3)$ and $\Theta_z(1)$:
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Functional & $H_{xx}(\rho)=H_{yy}(\rho)$ & $\tfrac23\Delta_{\mathrm{hyp}}(\rho)$ & $H_{xx}(i)$ & $H_{yy}(i)$\\
+\midrule
+$Z(z,\tfrac12)$ & $0.653505$  & $0.653505$  & $-0.292579$ & $1.267645$\\
+$c(z)$          & $2.094395$  & $2.094395$  & $-0.936859$ & $4.078451$\\
+$Z(z,2)$        & $7.711146$  & $7.711146$  & $-3.426824$ & $15.480448$\\
+$Z(z,3)$        & $16.565026$ & $16.565026$ & $-7.280778$ & $35.234260$\\
+$\Theta_z(1)$   & $0.635365$  & ---         & $-0.295085$ & $1.118157$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{stability-landscape}
+  \caption{Left: contour map of $Z(z,2)$ over the fundamental domain of $\SL(2,\Z)$, with the minimum at $\rho$, the saddle at $i$ (dashed contour) and the first five class-number-one points. Right: cross-sections through $i$, decreasing along the unit arc $|z|=1$ toward $\rho$ (rhombic shear) and increasing along $x=0$ (rectangular stretch).}
+  \label{fig:landscape}
+\end{figure}
+
+\physical
+Deforming the square lattice $i$ along the unit circle $|z|=1$ shears it into a rhombic lattice while keeping all nearest neighbours at equal distance, lowering the energy monotonically until it settles at the hexagonal equilibrium $\rho$; stretching it into a rectangle ($x=0$, $y\ne 1$) raises the energy (Figure~\ref{fig:landscape}).
+The square lattice is therefore unstable to shear perturbations, whereas the hexagonal lattice has a positive isotropic shear modulus.
+
+\section{Global minimality: Wigner crystals and Abrikosov vortices}
+
+\begin{derivation}[global minimality of the hexagonal lattice]\label{d:global}
+For every $z\in\HH$ and every $t>0$,
+\[
+  \Theta_z(t) \ge \Theta_\rho(t),
+\]
+with equality if and only if $z$ lies in the $\SL(2,\Z)$-orbit of $\rho$ (Montgomery \cite{Montgomery}).
+Consequently, by the Ewald integral representation of Derivation~\ref{d:epstein},
+\[
+  Z(z,s) \ge Z(\rho,s)\qquad(s>0),\qquad c(z) \ge c(\rho),
+\]
+with the same equality case (Rankin \cite{Rankin}, Cassels \cite{Cassels}, Ennola \cite{Ennola}, Diananda \cite{Diananda}).
+\end{derivation}
+
+\noindent
+The implication from $\Theta_z(t)\ge\Theta_\rho(t)$ to $Z(z,s)\ge Z(\rho,s)$ is immediate in Derivation~\ref{d:epstein}: for every $s>0$ and $t\ge 1$, the kernel $t^{s-1}+t^{-s}$ is strictly positive, so subtracting the two Ewald integrals gives $\xi(z,s)-\xi(\rho,s) = \int_1^\infty (t^{s-1}+t^{-s})(\Theta_z(t)-\Theta_\rho(t))\,dt \ge 0$, and multiplying by $\pi^s/\Gamma(s) > 0$ preserves the sign.
+The script checks global minimality on a grid over the fundamental domain and monotonicity along the unit arc from $i$ to $\rho$.
+
+\physical
+Two classic condensed-matter systems select their ground-state geometry by this theorem.
+\begin{enumerate}
+\item \emph{Two-dimensional Wigner crystal ($s=\tfrac12$).} Electrons confined to a plane with a uniform neutralising background have electrostatic energy $\tfrac12 Z(z,\tfrac12)$ per particle (in units of $e^2\rho_0^{1/2}$, where $\rho_0$ is the areal density) \cite{BonsallMaradudin}.
+The hexagonal lattice gives $-1.960\,515\,789\,32$, strictly below the square lattice $-1.950\,132\,460\,00$.
+\item \emph{Abrikosov vortex lattice ($\Theta_z(1)$).} Near the upper critical field of a Type-II superconductor, the Ginzburg--Landau free energy is minimised by minimising the Abrikosov parameter $\beta_A(z) = \Theta_z(1)$ over unit-area vortex lattices \cite{Abrikosov, KleinerRothAutler}.
+The square lattice gives $\beta_A(i) = \sqrt\pi/\Gamma(\tfrac34)^2 = 1.180\,340\,599\,02$, whereas the triangular (hexagonal) vortex lattice attains the minimum $\beta_A(\rho) = 1.159\,595\,266\,96$.
+\end{enumerate}
+
+\section{Higher dimensions and Ramanujan's tau function}
+
+In dimensions $d = 4, 8, 16, 24$, the root lattices $D_4$ and $E_8$, the even unimodular pair $E_8\oplus E_8$ and $D_{16}^+$, and the Leech lattice $\Lambda_{24}$ sit at analogous unit-covolume optima (Figure~\ref{fig:dimensions}).
+
+\begin{derivation}[Epstein zeta functions of dense lattices in $d = 4, 8, 16, 24$]\label{d:higher}
+Normalised to covolume one:
+\begin{itemize}
+\item $d=4$. $D_4$ scaled by $2^{-1/4}$ is isodual, with $r_{D_4}(2n) = 24\sum_{\delta\mid n,\,2\nmid\delta}\delta$ and
+\[
+  Z_{D_4,\mathrm{unit}}(s) = 24\cdot 2^{-s/2}\,(1-2^{1-s})\,\zeta(s)\,\zeta(s-1),\qquad
+  Z_{\Z^4}(s) = 8\,(1-2^{2-2s})\,\zeta(s)\,\zeta(s-1).
+\]
+\item $d=8$. $E_8$ has $r_{E_8}(2n) = 240\,\sigma_3(n)$ (notes~02 and~11) and $Z_{E_8}(s) = 240\cdot 2^{-s}\,\zeta(s)\,\zeta(s-3)$.
+\item $d=16$. $E_8\oplus E_8$ and $D_{16}^+$ share $\Theta = E_4^2$ (note~11) and $Z(s) = 480\cdot 2^{-s}\,\zeta(s)\,\zeta(s-7)$.
+\item $d=24$. The Leech lattice $\Lambda_{24}$ has $\Theta_{\Lambda_{24}} = E_{12} - \tfrac{65520}{691}\Delta$, so
+\[
+  r_{\Lambda_{24}}(2n) = \frac{65520}{691}\,\bigl(\sigma_{11}(n)-\tau(n)\bigr),\qquad
+  Z_{\Lambda_{24}}(s) = \frac{65520}{691}\cdot 2^{-s}\,\bigl(\zeta(s)\,\zeta(s-11) - L(\Delta,s)\bigr),
+\]
+where $\Delta = \sum_{n\ge 1}\tau(n)q^n$ is Ramanujan's cusp form \cite{ConwaySloane}.
+\end{itemize}
+\end{derivation}
+
+\noindent
+The integrality of $r_{\Lambda_{24}}(2n)$ is Ramanujan's congruence $\tau(n)\equiv\sigma_{11}(n)\pmod{691}$, proved in Lean in \formal{} (\leanpath{MorleySmithFormal/RamanujanCongruences}).
+At $n=1$, $\sigma_{11}(1)=\tau(1)=1$ cancels the first shell completely ($r_{\Lambda_{24}}(2)=0$, no vectors of norm 2); at $n=2$, $\sigma_{11}(2)-\tau(2) = 2049-(-24) = 3\cdot 691$ gives the $196\,560$ minimal vectors of norm 4.
+By Deligne's theorem \cite{Deligne}, $|\tau(p)|\le 2p^{11/2}$, so the cusp-form departure from the Eisenstein growth $\sigma_{11}(p)$ decays like $p^{-11/2}$ (Figure~\ref{fig:dimensions}, right).
+
+The script verifies the Ewald Mellin integrals for all four dimensions against the closed $L$-function formulas to $<10^{-18}$ ($<10^{-13}$ for $\Lambda_{24}$), checks the mod-691 congruence and Deligne bound for $n\le 200$ (46 primes, largest ratio $0.9594$), and confirms that each lattice lies strictly below $\Z^d$ at unit covolume:
+
+\begin{center}
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+$d$ & Comparison & Optimal $Z(s)$ & Cubic $Z_{\Z^d}(s)$\\
+\midrule
+$4$ & $Z_{D_4,\mathrm{unit}}(3)$ vs $Z_{\Z^4}(3)$ & $12.58348783$ & $14.82978263$\\
+$8$ & $Z_{E_8}(5)$ vs $Z_{\Z^8}(5)$ & $12.79258342$ & $26.01158629$\\
+$16$ & $Z_{E_8\oplus E_8}(9)$ vs $Z_{\Z^{16}}(9)$ & $1.54522288$ & $33.69045312$\\
+$24$ & $Z_{\Lambda_{24}}(13)$ vs $Z_{\Z^{24}}(13)$ & $0.0074994833$ & $48.15277428$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{stability-dimensions}
+  \caption{Left: $Z(z_D,2)$ and the heat trace $\Theta_{z_D}(1)$ across the nine class-number-one lattices, with the unique minimum at $\rho$. Right: relative cusp-form fluctuation $-\tau(p)/\sigma_{11}(p)$ in the Leech lattice shell count $r_{\Lambda_{24}}(2p)$ inside Deligne's envelope $\pm 2p^{11/2}/\sigma_{11}(p)$ for primes $p\le 199$.}
+  \label{fig:dimensions}
+\end{figure}
+
+\physical
+Cohn, Kumar, Miller, Radchenko and Viazovska \cite{CKMRV} proved that $E_8$ and $\Lambda_{24}$ are universally optimal among all point configurations of unit density in $\R^8$ and $\R^{24}$: they minimise every completely monotonic potential energy of squared distance, and in particular $\Theta_\Lambda(t)$ for all $t>0$ and $Z_\Lambda(s)$ for all $s>d/2$ (note that in $d=24$, $\Lambda_{24}$ achieves $\Theta_{\Lambda_{24}}(1) = 1.799\,652\,809\,4$ against $\Theta_{\Z^{24}}(1) = 7.312\,874\,91$).
+Conjecturally $D_4$ shares universal optimality among lattices in $\R^4$ \cite{CohnKumar}.
+
+\section{Scope}
+
+The functionals analysed here are pair-interaction Epstein zeta sums and heat traces on flat periodic lattices at unit covolume.
+The Lean theorems establish the local differential constraints at $i$ and $\rho$ from modular invariance and symmetry; global minimality in $d=2,8,24$ rests on the cited theorems of Montgomery and Cohn--Kumar--Miller--Radchenko--Viazovska, and universal optimality of $D_4$ remains open.
+
+\section*{Status of the statements}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement & Grade\\
+\midrule
+Derivation~\ref{d:epstein}: $\SL(2,\Z)$ transformation of $Q_z(m,n)$ & \gradeLean, \gradeComputed\\
+Derivation~\ref{d:epstein}: analytic continuation, functional equation, Kronecker limit, $\Delta_{\mathrm{hyp}}Z = s(s-1)Z$ & \gradeClassical, \gradeComputed\\
+Derivation~\ref{d:heegner}: factorisation across all nine $h(D)=1$ fields ($s=\tfrac12,2,3$) and numerical table & \gradeClassical, \gradeComputed\\
+Derivation~\ref{d:stationarity}: $S\cdot i = i$, $ST\cdot\rho = \rho$, vanishing gradient at $i,\rho$, $2\pi/3$-Hessian isotropy, diagonal invariance at $i$ (\leanpath{MorleySmithFormal/EllipticStationarity}) & \gradeLean, \gradeComputed\\
+Derivation~\ref{d:stationarity}: Hessian values and $\tfrac23\Delta_{\mathrm{hyp}}(\rho)$ relation for $Z(\cdot,s)$, $c$, $\Theta_z(1)$ & \gradeComputed\\
+Derivation~\ref{d:global}: global minimality of $\Theta_\rho(t)$ and $Z(\rho,s)$ & \gradeClassical, \gradeComputed\\
+2D Wigner crystal ($s=\tfrac12$) and Abrikosov parameter ($\Theta_z(1)$) readings & \gradePhysics, \gradeComputed\\
+Derivation~\ref{d:higher}: Epstein zeta identities for $D_4$, $E_8$, $E_8\oplus E_8$, $\Lambda_{24}$; comparison with $\Z^d$ & \gradeClassical, \gradeComputed\\
+Mod-691 congruence for $\Lambda_{24}$ shell integrality (\leanpath{MorleySmithFormal/RamanujanCongruences}) & \gradeLean, \gradeComputed\\
+Universal optimality of $E_8$ and $\Lambda_{24}$ \cite{CKMRV}; conjectured optimality of $D_4$ \cite{CohnKumar} & \gradeClassical; \gradeOpen\\
+\bottomrule
+\end{tabular}
+\end{center}
+\gradelegend
+
+\begin{sloppypar}\noindent
+All checks are in \script{lattice\_stability.py}.
+\end{sloppypar}
+
+\begin{thebibliography}{99}\small
+\bibitem{Abrikosov} A.~A. Abrikosov, On the magnetic properties of superconductors of the second group, \emph{Soviet Phys. JETP} 5 (1957), 1174--1182.
+\bibitem{BonsallMaradudin} L.~Bonsall and A.~A. Maradudin, Some static and dynamical properties of a two-dimensional Wigner crystal, \emph{Phys. Rev. B} 15 (1977), 1959--1973.
+\bibitem{Cassels} J.~W.~S. Cassels, On a problem of Rankin about the Epstein zeta-function, \emph{Proc. Glasgow Math. Assoc.} 4 (1959), 73--80.
+\bibitem{CohnKumar} H.~Cohn and A.~Kumar, Universally optimal distribution of points on spheres, \emph{J. Amer. Math. Soc.} 20 (2007), 99--148.
+\bibitem{CKMRV} H.~Cohn, A.~Kumar, S.~D. Miller, D.~Radchenko and M.~Viazovska, Universal optimality of the $E_8$ and Leech lattices and interpolation formulas, \emph{Ann. of Math.} 196 (2022), 983--1082.
+\bibitem{ConwaySloane} J.~H. Conway and N.~J.~A. Sloane, \emph{Sphere Packings, Lattices and Groups}, 3rd ed., Springer, 1999.
+\bibitem{Deligne} P.~Deligne, La conjecture de Weil. I, \emph{Publ. Math. Inst. Hautes \'Etudes Sci.} 43 (1974), 273--307.
+\bibitem{Diananda} P.~H. Diananda, Notes on two lemmas concerning the Epstein zeta-function, \emph{Proc. Glasgow Math. Assoc.} 6 (1964), 202--204.
+\bibitem{Ennola} V.~Ennola, A lemma about the Epstein zeta function, \emph{Proc. Glasgow Math. Assoc.} 6 (1964), 198--201.
+\bibitem{Iwaniec} H.~Iwaniec, \emph{Spectral Methods of Automorphic Forms}, 2nd ed., American Mathematical Society, 2002.
+\bibitem{KleinerRothAutler} W.~H. Kleiner, L.~M. Roth and S.~H. Autler, Bulk solution of Ginzburg--Landau equations for type II superconductors: upper critical field region, \emph{Phys. Rev.} 133 (1964), A1226--A1227.
+\bibitem{Montgomery} H.~L. Montgomery, Minimal theta functions, \emph{Glasgow Math. J.} 30 (1988), 75--85.
+\bibitem{Rankin} R.~A. Rankin, A minimum problem for the Epstein zeta-function, \emph{Proc. Glasgow Math. Assoc.} 1 (1953), 149--158.
+\end{thebibliography}
+
+\end{document}

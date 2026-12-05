@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\renewcommand{\notenumber}{19}
+
+\title{Fermat hypersurfaces from the cubic to the quartic,\\ Pham's simplices and lattice gluing}
+\author{Richard Morley-Smith}
+\date{Note 19 \quad November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Note~06 showed that Standard Model hypercharge anomaly cancellation reduces to the Fermat cubic curve $x^3+y^3=z^3$ ($d=3$), whose arithmetic is governed by $\Z[\omega]$ and the weight-$2$ CM modular form $\eta(3z)^2\eta(9z)^2$.
+Raising the degree from $d=3$ to $d=4$ yields the Fermat quartic K3 surface $X \colon x_0^4 + x_1^4 + x_2^4 + x_3^4 = 0 \subset \mathbb{P}^3$ and connects three structures studied across this series: Pham's simplicial join complex $K_{4,3} = \mu_4 * \mu_4 * \mu_4$ ($12$ vertices, $48$ edges, $64$ triangles, $\dim \tilde{H}_2 = 27 = 3^3$), the $48$ projective lines on $X$ whose $48\times 48$ intersection matrix spans a Lorentzian N\'eron--Severi lattice $\mathrm{NS}(X)$ of rank $20$, signature $(1,19)$ and discriminant $-64$, and the weight-$3$ CM form $\eta(4z)^6$ of Note~17.
+Over every odd prime $p < 200$, exact $\mathbb{F}_p$-point counting satisfies $\#X(\mathbb{F}_p) = 1 + p^2 + \bigl(5 + 3\chi_{-4}(p) + 6(\chi_8(p)+\chi_{-8}(p))\bigr)p + a_p(\eta(4z)^6)$.
+\end{abstract}
+
+\section{From the Fermat cubic to Pham's simplicial join}
+
+Note~06 proved that quantised Standard Model hypercharges lie on the Fermat cubic ($d=3, m=2$), governed by the CM elliptic curve of conductor $27$ and $\eta(3z)^2\eta(9z)^2$.
+Passing to one higher degree and dimension ($d=4, m=3$) produces the Fermat quartic K3 surface
+\[
+  X \;:\; x_0^4 + x_1^4 + x_2^4 + x_3^4 = 0 \;\subset\; \mathbb{P}^3.
+\]
+In the affine chart $x_0 = 1$, Pham~\cite{Pham} proved that the integral homology of the smooth affine variety $u_1^4 + u_2^4 + u_3^4 = 1$ retracts equivariantly onto the $3$-fold simplicial join complex $K_{4,3} = \mu_4 * \mu_4 * \mu_4$, whose $(k-1)$-simplices choose $k$ coordinates out of $3$ and one fourth root of unity in each chosen coordinate.
+
+\begin{derivation}[Pham join homology]\label{d:pham}
+For general degree $d$ and $m$ affine variables, the alternating count of $(k-1)$-simplices in $\mu_d * \dots * \mu_d$ satisfies the binomial identity
+\[
+  \sum_{k=0}^m (-1)^k \binom{m}{k} d^k \;=\; (1 - d)^m
+\]
+(\texttt{pham\_join\_alt\_sum} in \leanpath{MorleySmithFormal/FermatSimplices}).
+At $d=4, m=3$, $K_{4,3}$ has $\binom{3}{1}4 = 12$ vertices, $\binom{3}{2}4^2 = 48$ edges, and $\binom{3}{3}4^3 = 64$ triangles (\texttt{pham\_quartic\_surface\_counts}), with reduced Euler characteristic $12 - 48 + 64 - 1 = 27 = (4-1)^3$.
+\end{derivation}
+
+Constructing the exact integer boundary matrices $\partial_1 \in \Z^{12\times 48}$ and $\partial_2 \in \Z^{48\times 64}$ confirms $\partial_1 \partial_2 = 0$, $\mathrm{rank}\,\partial_1 = 11$, and $\mathrm{rank}\,\partial_2 = 37$, leaving $\dim \tilde{H}_2(K_{4,3};\Z) = 64 - 37 = 27$ (Figure~\ref{f:pham}, left).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fermat-pham}
+\caption{Left: simplex counts ($12$ vertices, $48$ edges, $64$ triangles) and reduced second homology rank $27 = 3^3$ of Pham's polyhedron $K_{4,3}$. Right: sorted eigenvalues of the $48\times 48$ intersection matrix $G$ of the $48$ lines on $X$, showing one positive eigenvalue ($+12.0$), $19$ negative eigenvalues, and a $28$-dimensional kernel.}
+\label{f:pham}
+\end{figure}
+
+\section{Forty-eight lines on $X$ and Nikulin lattice gluing}
+
+Every quartic surface in $\mathbb{P}^3$ of Fermat type carries $48$ projective lines defined over $\Q(\zeta_8)$ ($\zeta_8 = e^{2\pi i/8}$), obtained by pairing the four coordinates into two pairs and setting $x_j = \zeta_8^a x_i$, $x_l = \zeta_8^b x_k$ with $a, b \in \{1, 3, 5, 7\}$.
+By adjunction on a K3 surface ($K_X = 0$), every smooth rational line $L \subset X$ has self-intersection $L\cdot L = -2$, while distinct lines meet transversely ($L_i \cdot L_j = 1$) when coplanar and are skew ($L_i \cdot L_j = 0$) otherwise.
+Diagonalising the exact $48\times 48$ intersection matrix $G$ gives $\mathrm{rank}(G) = 20$ with Lorentzian signature $(1, 19)$ (Figure~\ref{f:pham}, right), matching the maximal Picard rank $\rho(X) = 20$ of a singular K3 surface~\cite{Schutt,Shioda}.
+Evaluating the exact integer Bareiss determinant on $20$ linearly independent lines gives
+\[
+  \det \mathrm{NS}(X) \;=\; -64, \qquad
+  A_{\mathrm{NS}(X)} \cong (\Z/8)^2.
+\]
+By Nikulin's lattice-gluing theorem~\cite{Nikulin}, because the total middle cohomology lattice $H^2(X, \Z) \cong E_8(-1)^{\oplus 2} \oplus U^{\oplus 3}$ is unimodular of signature $(3, 19)$ and rank $22$, its orthogonal complement $T(X) = \mathrm{NS}(X)^\perp$ must be a rank-$2$ positive definite even lattice with opposite discriminant form $-A_{\mathrm{NS}(X)}$ and determinant $+64$, namely $T(X) \cong \langle 8 \rangle \oplus \langle 8 \rangle$, glued to $\mathrm{NS}(X)$ along an isotropic graph inside $A_{\mathrm{NS}} \oplus A_T$.
+
+\section{Shioda character splits and $\eta(4z)^6$ in $H^2(X)$}
+
+Shioda~\cite{Shioda} indexes the primitive middle cohomology of a diagonal Fermat hypersurface $x_0^d + \dots + x_{m}^d = 0$ by tuples $a \in \{1, \dots, d-1\}^{m+1}$ with $d \mid \sum a_i$.
+Here $d = 4$ gives three allowed values $\{1, 2, 3\}$ per coordinate:
+\begin{itemize}
+\item For the K3 surface $X \subset \mathbb{P}^3$ ($m+1 = 4$), the Lean theorem \texttt{fermat\_quartic\_surface\_hodge} (\leanpath{MorleySmithFormal/FermatSimplices}) proves that the $21$ non-trivial interior characters split by Hodge weight $\sum a_i/4 \in \{1, 2, 3\}$ as $(1, 19, 1)$, so $h^{1,1}(X) = 1 + 19 = 20$ and $h^{2,0}(X) = h^{0,2}(X) = 1$.
+\item For the fourfold $Y \subset \mathbb{P}^5$ ($m+1 = 6$), \texttt{fermat\_quartic\_fourfold\_hodge} proves the Hodge split $(21, 141, 21)$ by weight $\in \{2, 3, 4\}$, giving $1 + 141 = 142$ Hodge classes.
+\end{itemize}
+
+\begin{derivation}[Hasse--Weil factorisation of the Fermat quartic surface]\label{d:weilx}
+Under $\Gal(\Q(\zeta_8)/\Q) \cong (\Z/8)^\times = \{1, 3, 5, 7\}$, the $20$ algebraic classes in $\mathrm{NS}(X)$ carry the regular-type Galois representation $5\cdot \mathbf{1} \oplus 3\,\chi_{-4} \oplus 6\,\chi_8 \oplus 6\,\chi_{-8}$, while the rank-$2$ transcendental lattice $T(X)$ carries the CM Hecke character $\psi$ of Note~17 ($\eta(4z)^6$).
+At every odd prime $p$, the trace of Frobenius on $\mathrm{NS}(X)$ is
+\[
+  h(p) \;=\; 5 + 3\,\chi_{-4}(p) + 6\bigl(\chi_8(p) + \chi_{-8}(p)\bigr)
+  \;=\; \begin{cases} 20 & p \equiv 1 \pmod 8,\\ 2 & p \equiv 3 \text{ or } 7 \pmod 8,\\ -4 & p \equiv 5 \pmod 8, \end{cases}
+\]
+proved in Lean as \texttt{fermat\_k3\_ns\_trace}, and Weil's point-count formula reads
+\[
+  \#X(\mathbb{F}_p) \;=\; 1 + p^2 + h(p)\,p + a_p\bigl(\eta(4z)^6\bigr).
+\]
+Hence away from $p = 2$, $L(H^2(X), s) = \zeta(s-1)^5 L(s-1,\chi_{-4})^3 L(s-1,\chi_8)^6 L(s-1,\chi_{-8})^6 L(\eta(4z)^6, s)$, with pole orders $5, 8, 20$ at $s = 2$ over $\Q, \Q(i), \Q(\zeta_8)$ and transcendental Deligne value $L(\eta(4z)^6, 2) = \varpi^2/8$ (Note~17).
+\end{derivation}
+
+Direct $\mathbb{F}_p$ enumeration verifies Derivation~\ref{d:weilx} identically for all $45$ odd primes $p < 200$ (Figure~\ref{f:pts}), including the vanishing point count $\#X(\mathbb{F}_5) = 1 + 25 - 4\cdot 5 - 6 = 0$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fermat-pointcounts}
+\caption{Left: N\'eron--Severi Frobenius trace multiplier $h(p) \in \{20, 2, -4\}$ grouped by $p \bmod 8$ for all $45$ odd primes $p < 200$. Right: exact agreement between the residual point count $\#X(\mathbb{F}_p) - 1 - p^2 - h(p)p$ and the Fourier coefficients $a_p(\eta(4z)^6)$ of Note~17.}
+\label{f:pts}
+\end{figure}
+
+\begin{physical}
+In Note~06, the Fermat cubic $x^3+y^3=z^3$ forced hypercharge quantisation through a single non-vanishing elliptic $L$-value of $\eta(3z)^2\eta(9z)^2$.
+At $d=4$, Fermat geometry unifies simplicial combinatorics (Pham's $12, 48, 64$ triangles), K3 string compactification data (signature $(1,19)$ lattice gluing along $(\Z/8)^2$ with discriminant $\pm 64$), and arithmetic modularity ($\eta(4z)^6$, whose critical period $\varpi^2/8$ of Note~17 governs the transcendental factor of $L(H^2(X), s)$).
+\end{physical}
+
+\section{Scope}
+
+The binomial identity for $m$-fold joins, exact quartic Pham simplex counts, $(1,19,1)$ and $(21,141,21)$ Hodge character counts, and three-valued $\mathrm{NS}(X)$ trace law are proved formally in Lean; explicit boundary matrices, the $48\times 48$ line intersection determinant $-64$, and exact $\mathbb{F}_p$ point counts across all $45$ odd primes $p < 200$ are verified numerically.
+
+\section*{Status of the statements}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement & Grade\\
+\midrule
+Pham alternating sum $(1-d)^m$, quartic counts $(12, 48, 64)$, Hodge splits $(1, 19, 1)$ and $(21, 141, 21)$, and $h(p)\in\{20, 2, -4\}$ (\leanpath{MorleySmithFormal/FermatSimplices}) & \gradeLean, \gradeComputed\\
+Derivation~\ref{d:pham}: explicit boundary matrices $\partial_1\partial_2 = 0$, $\mathrm{rank}\,\partial_1=11$, $\mathrm{rank}\,\partial_2=37$, $\dim \tilde{H}_2 = 27$ & \gradeClassical, \gradeComputed\\
+$48$ lines on $X$: rank $20$, Lorentzian signature $(1,19)$, $\det \mathrm{NS}(X) = -64$ and $(\Z/8)^2$ gluing & \gradeClassical, \gradeComputed\\
+Derivation~\ref{d:weilx}: exact $\#X(\mathbb{F}_p) = 1+p^2+h(p)p+a_p(\eta(4z)^6)$ for all $45$ odd primes $p < 200$ & \gradeClassical, \gradeComputed\\
+Comparison of Fermat $d=3$ (Note~06) and $d=4$ motives and K3 lattice gluing & \gradePhysics\\
+\bottomrule
+\end{tabular}
+\end{center}
+\gradelegend
+
+\begin{sloppypar}\noindent
+All checks are in \script{fermat\_motives\_simplices.py}.
+\end{sloppypar}
+
+\begin{thebibliography}{99}\small
+\bibitem{Nikulin} V.~V. Nikulin, Integral symmetric bilinear forms and some of their applications, \emph{Math. USSR Izv.} 14 (1980), 103--167.
+\bibitem{Pham} F.~Pham, Formules de Picard--Lefschetz g\'en\'eralis\'ees et ramification des int\'egrales, \emph{Bull. Soc. Math. France} 93 (1965), 333--367.
+\bibitem{Schutt} M.~Sch\"utt, K3 surfaces with Picard rank $20$, \emph{Algebra Number Theory} 4 (2010), 335--356.
+\bibitem{Shioda} T.~Shioda, The Hodge conjecture for Fermat varieties, \emph{Math. Ann.} 245 (1979), 175--184.
+\end{thebibliography}
+
+\end{document}

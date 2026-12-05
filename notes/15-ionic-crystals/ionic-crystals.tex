@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\renewcommand{\notenumber}{15}
+
+\title{Neutral sublattices, pole cancellation\\ and two-dimensional ionic crystals}
+\author{Richard Morley-Smith}
+\date{Note 15 \quad November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+For a single-species lattice in two dimensions, the Epstein zeta function $Z(z,s)$ has a simple pole at $s=1$ with residue $\pi$ (note~14).
+Partitioning the Gaussian integers $\Z[i]$ into two cosets modulo the ramified prime $1+i$ or the Eisenstein integers $\Z[\omega]$ into three cosets modulo $1-\omega$, and placing charges $q_r$ on the cosets with net neutrality $\sum_r q_r = 0$, cancels the pole identically and collapses every such crystal to a single Dirichlet $L$-function product.
+Specifically, every neutral three-coset crystal on $\Z[\omega]/(1-\omega)$ has energy per supercell $-\tfrac32\bigl(\sum_r q_r^2\bigr)(1-3^{1-s})\,\zeta(s)\,L(s,\chi_{-3})$, covering both the honeycomb $\mathrm{AB}$ monolayer ($q=(0,1,-1)$) and the triangular $\mathrm{AB}_2$ monolayer ($q=(2,-1,-1)$).
+At $s=1$, $(1-p^{1-s})\zeta(s)\to\log p$, giving exact closed values $-\pi\log 2$ and $-(\pi\log 3)/\sqrt 3$.
+At $s=\tfrac12$, direct real-space Coulomb summation over neutral clusters matches the exact $L$-values $\alpha_{\mathrm{sq}} = 1.61554263$ and $\alpha_{\mathrm{hc}} = 1.54221972$ without assuming any $L$-function input.
+At fixed nearest-neighbour bond length, the square crystal binds more tightly than honeycomb ($4.75\%$ stronger at $s=\tfrac12$), whereas at fixed ion density the honeycomb crystal packs closer ($r_{\mathrm{nn}} = 0.87738268$) and wins ($1.75775037 > 1.61554263$).
+An explicit check modulo $7$ in $\mathcal O_{-7}$ shows why this universality is special to the ramified primes $2$ and $3$.
+\end{abstract}
+
+\section{Ramified-prime cosets and neutral factorisation}
+
+Consider the two quadratic rings of note~02 with a unique prime above $2$ or $3$: the Gaussian integers $\Z[i]$ modulo $\pi_2 = 1+i$ (norm $2$) and the Eisenstein integers $\Z[\omega]$, $\omega = e^{2\pi i/3}$, modulo $\pi_3 = 1-\omega$ (norm $3$).
+For $x+iy\in\Z[i]$, $x^2+y^2\equiv(x+y)^2\pmod 2$, so $\pi_2\mid x+iy$ if and only if $2\mid x+y$.
+For $a+b\omega\in\Z[\omega]$, $a+b\omega = (a+b)-b(1-\omega)$ and $a^2-ab+b^2 = (a+b)^2-3ab$, so $\pi_3\mid a+b\omega$ if and only if $3\mid a+b$; moreover inversion $(a,b)\mapsto(-a,-b)$ preserves the norm while exchanging the two non-zero cosets $1, 2\pmod 3$.
+Both norm characterisations and inversion invariance are proved in Lean (\formal, \leanpath{MorleySmithFormal/NeutralSublattices}).
+
+\begin{derivation}[universal neutral factorisation on {$\Z[i]$} and {$\Z[\omega]$}]\label{d:cosets}
+Let $\mathcal O_D$ be $\Z[i]$ ($D=-4$, $p=2$) or $\Z[\omega]$ ($D=-3$, $p=3$), with quotient $\mathcal O_D/(\pi_p)\cong\Z/p$.
+Assign charges $q_0,\dots,q_{p-1}\in\R$ to the cosets, satisfying neutrality $\sum_{r=0}^{p-1} q_r = 0$, and write $S_r(s) = \sum'_{v\equiv r} N(v)^{-s}$ for $\mathrm{Re}\,s>1$.
+\begin{enumerate}[label=(\roman*)]
+\item For $p=2$: $S_0(s) = 2^{-s}Z_{\Z[i]}(s)$ and $S_1(s) = (1-2^{-s})Z_{\Z[i]}(s)$.
+Since $q_0+q_1=0$ gives $2q_0q_1 = -(q_0^2+q_1^2)$, the electrostatic energy per two-site supercell is
+\[
+  E_{\mathrm{cell}}^{(2)}(s) = \frac{(q_0^2+q_1^2)S_0(s) + 2q_0q_1 S_1(s)}{2} = -2\,(q_0^2+q_1^2)\,(1-2^{1-s})\,\zeta(s)\,L(s,\chi_{-4}).
+\]
+\item For $p=3$: $S_0(s) = 3^{-s}Z_{\Z[\omega]}(s)$, and inversion symmetry forces $S_1(s) = S_2(s) = \tfrac12(1-3^{-s})Z_{\Z[\omega]}(s)$.
+Since $q_0+q_1+q_2=0$ fixes $q_0q_1+q_1q_2+q_2q_0 = -\tfrac12(q_0^2+q_1^2+q_2^2)$, the energy per three-site supercell is
+\[
+  E_{\mathrm{cell}}^{(3)}(s) = \frac{1}{2}\sum_{i,j=0}^2 q_i q_j S_{i-j}(s) = -\frac{3}{2}\,(q_0^2+q_1^2+q_2^2)\,(1-3^{1-s})\,\zeta(s)\,L(s,\chi_{-3}).
+\]
+\end{enumerate}
+\end{derivation}
+
+\noindent
+The algebraic reductions in (i) and (ii) are proved in Lean (\formal, \leanpath{MorleySmithFormal/NeutralSublattices}).
+Both formulas depend on $(q_0,\dots,q_{p-1})$ only through $\sum q_r^2$ because the group $\{\pm 1\}$ acts transitively on $(\Z/p)^\times$ when $p=2$ or $p=3$.
+For any prime $p\ge 5$, $(\Z/p)^\times/\{\pm 1\}$ has order $(p-1)/2 \ge 2$, so neutral charge vectors with the same $\sum q_r^2$ need not have the same energy.
+The Lean file proves this explicitly for $p=7$, and the script \script{ionic\_crystals.py} verifies the three distinct coset sums $S_{\pm 1}(2) = 1.083639$, $S_{\pm 2}(2) = 0.225872$ and $S_{\pm 3}(2) = 0.546589$ in $\mathcal O_{-7} = \Z[\tfrac{1+\sqrt{-7}}{2}]$ modulo $\sqrt{-7}$, giving supercell energies $-0.148555$ and $-1.006322$ for two neutral vectors with $\sum q_r^2 = 2$.
+
+\physical
+In $\Z[\omega]$, choosing $q = (0,1,-1)$ leaves coset~$0$ empty (the centres of the hexagons) and places alternating $+e$ and $-e$ ions on the two sublattices of a bipartite **honeycomb $\mathrm{AB}$** monolayer (boron-nitride geometry, Figure~\ref{fig:conv}, right), with two ions per supercell and nearest-neighbour distance $r_{\mathrm{nn}} = 1$.
+Choosing $q = (2,-1,-1)$ places $+2e$ on coset~$0$ and $-e$ on cosets~$1$ and~$2$, forming a **triangular $\mathrm{AB}_2$** monolayer with three ions per supercell.
+Derivation~\ref{d:cosets}(ii) gives both energies in closed form:
+\[
+  M_{\mathrm{hc}}(s) = \frac{E_{\mathrm{cell}}^{(3)}(s)}{2}\Big|_{q=(0,1,-1)} = -3\,(1-3^{1-s})\,\zeta(s)\,L(s,\chi_{-3}),\qquad
+  E_{\mathrm{AB}_2}(s) = 3\,M_{\mathrm{hc}}(s).
+\]
+For $p=2$ and $q=(1,-1)$, Derivation~\ref{d:cosets}(i) recovers the square rock-salt formula $M_{\mathrm{sq}}(s) = -4\,(1-2^{1-s})\,\zeta(s)\,L(s,\chi_{-4})$ of note~02 \cite{Borwein}.
+
+\section{Cancellation of the $s=1$ pole}
+
+\begin{derivation}[pole cancellation at $s=1$]\label{d:pole}
+Near $s=1$, $\zeta(s) = (s-1)^{-1}+\gamma_E+O(s-1)$ and $1-p^{1-s} = (s-1)\log p + O\bigl((s-1)^2\bigr)$, so the simple pole of $\zeta(s)$ cancels against the coset factor $1-p^{1-s}$.
+Using $L(1,\chi_{-4}) = \pi/4$ and $L(1,\chi_{-3}) = \pi/(3\sqrt 3)$ (note~01),
+\[
+  M_{\mathrm{sq}}(1) = -\pi\log 2 = -2.177\,586\,090\,3\ldots,\qquad
+  M_{\mathrm{hc}}(1) = -\frac{\pi\log 3}{\sqrt 3} = -1.992\,662\,270\,7\ldots
+\]
+\end{derivation}
+
+\noindent
+The script verifies the symmetric limit $(M(1+\varepsilon)+M(1-\varepsilon))/2$ at $\varepsilon=10^{-8}$ against these closed values to $10^{-13}$ (Figure~\ref{fig:comp}, right).
+
+\physical
+For a single-species lattice in two dimensions, the $1/r^2$ inverse-square sum $Z(z,s)$ diverges at $s=1$ with residue $\pi$ (note~14).
+Neutrality $\sum q_r = 0$ removes the long-range monopole contribution identically: the divergent parts of the like-charge and opposite-charge sublattices cancel, leaving an analytic, finite binding energy across the entire line $\mathrm{Re}\,s > 0$.
+
+\section{Real-space Coulomb summation at $s = \tfrac12$}
+
+\begin{derivation}[honeycomb $\mathrm{AB}$ and triangular $\mathrm{AB}_2$ Madelung constants]\label{d:madelung}
+Evaluating $M_{\mathrm{hc}}(s)$ at $s=\tfrac12$ (where $\zeta(\tfrac12) = -1.460\,354\,508\,81\ldots < 0$) gives the honeycomb Madelung constant $\alpha_{\mathrm{hc}} = -M_{\mathrm{hc}}(\tfrac12)$ and the triangular $\mathrm{AB}_2$ binding constant $-E_{\mathrm{AB}_2}(\tfrac12)$:
+\begin{align*}
+  \alpha_{\mathrm{sq}} &= 4(\sqrt2-1)\,|\zeta(\tfrac12)|\,L(\tfrac12,\chi_{-4}) = 1.615\,542\,626\,71\ldots,\\
+  \alpha_{\mathrm{hc}} &= 3(\sqrt3-1)\,|\zeta(\tfrac12)|\,L(\tfrac12,\chi_{-3}) = 1.542\,219\,721\,71\ldots,\\
+  -E_{\mathrm{AB}_2}(\tfrac12) &= 9(\sqrt3-1)\,|\zeta(\tfrac12)|\,L(\tfrac12,\chi_{-3}) = 4.626\,659\,165\,12\ldots
+\end{align*}
+\end{derivation}
+
+\noindent
+To test these formulas without using $L$-functions in the spatial sum, the script computes the $1/r$ Coulomb potential directly in $\R^2$ over neutral clusters:
+\begin{itemize}
+\item For square NaCl, Evjen's neutral square cells \cite{Evjen} at half-width $M=120$ give $1.615\,542\,55$ (error $7.7\times 10^{-8}$).
+\item For honeycomb $\mathrm{AB}$, pairing each supercell centre $R\in(1-\omega)\Z[\omega]$ ($+1$) with charge $-\tfrac13$ at its three nearest neighbours ($R+1$, $R+\omega$, $R-1-\omega$) cancels both the monopole and dipole moments; because $1/r$ has 2D Laplacian $+1/r^3$, the residual second-moment term $+\tfrac14|R|^{-3}$ over cells of area $\tfrac{3\sqrt3}{2}$ gives an elementary outer-disc tail $\pi/(3\sqrt3\,R_{\max})$. At $R_{\max}=180$, the unaccelerated cluster sum gives $1.538\,858\,6$ and the tail-corrected sum gives $1.542\,217\,51$ (error $2.2\times 10^{-6}$, Figure~\ref{fig:conv}, left).
+\item For triangular $\mathrm{AB}_2$, $C_6$-symmetric six-neighbour clusters at $R_{\max}=180$ give $4.626\,652\,53$ (error $6.6\times 10^{-6}$).
+\end{itemize}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{ionic-convergence}
+  \caption{Left: convergence of number-theory-free real-space Coulomb sums to $\alpha_{\mathrm{sq}}$ and $\alpha_{\mathrm{hc}}$. Right: the Eisenstein integers $\Z[\omega]$ partitioned into the three cosets modulo $1-\omega$, showing the bipartite honeycomb $\mathrm{AB}$ lattice on cosets $1$ and $2$.}
+  \label{fig:conv}
+\end{figure}
+
+\physical
+A real-space cluster expansion with zero net charge and zero dipole moment converges directly to the analytic continuation of the Dirichlet $L$-function product at $s=\tfrac12$, inside its critical strip.
+
+\section{Bond-length versus constant-density competition}
+
+\begin{derivation}[square vs.\ honeycomb stability]\label{d:compare}
+Compare the binding energy $-M(s)$ of the square $\mathrm{AB}$ and honeycomb $\mathrm{AB}$ monolayers under two physical normalisations:
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Fixed nearest-neighbour distance ($r_{\mathrm{nn}} = 1$).} Square has four attractive nearest neighbours per ion and honeycomb has three; across $s\in\{\tfrac12, 1, \tfrac32, 2\}$, $\alpha_{\mathrm{sq}}(s) > \alpha_{\mathrm{hc}}(s)$ (at $s=\tfrac12$, $1.61554263 > 1.54221972$, a $4.75\%$ advantage).
+\item \emph{Fixed areal ion density ($\rho_{\mathrm{ion}} = 1$).} In honeycomb $\mathrm{AB}$, two ions occupy area $\tfrac{3\sqrt3}{2}r_{\mathrm{nn}}^2$, so unit density per ion sets $r_{\mathrm{nn}} = \bigl(4/(3\sqrt3)\bigr)^{1/2} = 0.87738268$ and scales the binding energy by $(3\sqrt3/4)^s$. Across $s\in\{\tfrac12, 1, \tfrac32, 2\}$, honeycomb beats square: at $s=\tfrac12$, $1.75775037 > 1.61554263$ ($8.80\%$ stronger); at $s=1$, $\tfrac34\pi\log 3 = 2.58854422 > \pi\log 2 = 2.17758609$.
+\end{enumerate}
+At $s=\tfrac12$, the two crystals cross in energy at the bond-length ratio $r_{\mathrm{nn},\mathrm{hc}}/r_{\mathrm{nn},\mathrm{sq}} = \alpha_{\mathrm{hc}}/\alpha_{\mathrm{sq}} = 0.95461407$.
+\end{derivation}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.96\textwidth]{ionic-comparison}
+  \caption{Left: binding energy $-M(s)$ of square vs.\ honeycomb $\mathrm{AB}$ crystals at fixed bond length and at fixed ion density. Right: cancellation of the $s=1$ pole of the single-species sum $Z(i,s)$ when opposite charges balance.}
+  \label{fig:comp}
+\end{figure}
+
+\physical
+Unlike a single-species repelling lattice, where the hexagonal lattice wins under every normalisation (note~14), an attractive neutral ionic crystal exhibits a competition between coordination number and packing density \cite{Tosi}: if hard-core ionic radii pin the nearest-neighbour distance $r_{\mathrm{nn}}$, the fourfold-coordinated square rock-salt sheet wins; if the areal density is held fixed and bond lengths relax below $0.9546\,r_{\mathrm{nn},\mathrm{sq}}$, the honeycomb sheet binds more tightly.
+
+\section{Scope}
+
+The model treats rigid two-dimensional point-charge lattices with pair potentials $r^{-2s}$ ($s=\tfrac12$ for Coulomb electrostatics), without polarisability, short-range Born--Mayer repulsion or quantum zero-point motion.
+The Lean theorems establish the modulo-2 and modulo-3 coset characterisations, the universal neutral reduction identities, and the mod-7 counterexample; the analytic continuation and real-space Coulomb sums are verified numerically.
+
+\section*{Status of the statements}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement & Grade\\
+\midrule
+Ramified-prime norm characterisations in $\Z[i]$ and $\Z[\omega]$; inversion symmetry; universal two-coset and three-coset algebraic reductions; mod-7 counterexample (\leanpath{MorleySmithFormal/NeutralSublattices}) & \gradeLean, \gradeComputed\\
+Derivation~\ref{d:cosets}: exact $L$-function formulas for $M_{\mathrm{hc}}(s)$, $E_{\mathrm{AB}_2}(s)$ and random neutral triples at $s=2,3$ & \gradeClassical, \gradeComputed\\
+Non-universality in $\mathcal O_{-7}$ at $s=2$ & \gradeComputed\\
+Derivation~\ref{d:pole}: cancellation of the $s=1$ pole and closed values at $s=1$ & \gradeClassical, \gradeComputed\\
+Derivation~\ref{d:madelung}: Madelung constants at $s=\tfrac12$ and real-space Evjen / $C_3$ / $C_6$ cluster sums & \gradePhysics, \gradeComputed\\
+Derivation~\ref{d:compare}: fixed bond-length vs.\ fixed-density comparison and crossover ratio & \gradeComputed\\
+\bottomrule
+\end{tabular}
+\end{center}
+\gradelegend
+
+\begin{sloppypar}\noindent
+All checks are in \script{ionic\_crystals.py}.
+\end{sloppypar}
+
+\begin{thebibliography}{99}\small
+\bibitem{Borwein} J.~M. Borwein, M.~L. Glasser, R.~C. McPhedran, J.~G. Wan and I.~J. Zucker, \emph{Lattice Sums Then and Now}, Cambridge University Press, 2013.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed., Springer, 2000.
+\bibitem{Evjen} H.~M. Evjen, On the stability of certain heteropolar crystals, \emph{Phys. Rev.} 39 (1932), 675--687.
+\bibitem{Madelung} E.~Madelung, Das elektrische Feld in Systemen von regelm\"a{\ss}ig angeordneten Punktladungen, \emph{Phys. Z.} 19 (1918), 524--533.
+\bibitem{Tosi} M.~P. Tosi, Cohesion of ionic solids in the Born model, \emph{Solid State Phys.} 16 (1964), 1--120.
+\end{thebibliography}
+
+\end{document}

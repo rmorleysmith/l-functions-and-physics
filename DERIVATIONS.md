@@ -83,6 +83,61 @@ Lean: 12.1 and 12.2 in `MorleySmithFormal/LatticeMetricDivergence`.
 
 Lean: 13.2 in `MorleySmithFormal/SquareFrameEnergies`; the bound in 13.3 is 12.2 (`MorleySmithFormal/LatticeMetricDivergence`).
 
+## Lattice energy and equilibrium shapes (note 14, [`scripts/lattice_stability.py`](scripts/lattice_stability.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 14.1 | `Z(z, s) = Σ′ y^s / \|mz + n\|^{2s}` continues via `Θ_z(t) = t^{−1}Θ_z(1/t)` with `ξ(z, s) = ξ(z, 1 − s)`, pole `π/(s − 1) + c(z)`, and `Δ_hyp Z = s(s − 1)Z`, `Δ_hyp c = π`. | Pair-potential energy of a unit-density lattice; Ewald splitting pairs long-range spatial sums with short-time heat traces. |
+| 14.2 | For all nine `h(D) = 1` fields: `Z(z_D, s) = w_D (√\|D\|/2)^s ζ(s) L(s, χ_D)`; the hexagonal lattice `D = −3` is strictly minimal among all nine on `Z(½)`, `c`, `Z(2)`, `Z(3)`, `Θ(1)`. | At fixed density, the hexagonal lattice minimises the energy across every inverse-power exponent. |
+| 14.3 | `S` fixes `i` (`S′(i) = −1`) and `ST` fixes `ρ` (`(ST)′(ρ) = e^{−2πi/3}`), forcing `∇f = 0` at both; `2π/3` symmetry forces `Z_xx = Z_yy = (2/3)s(s − 1)Z(ρ, s) > 0`, `Z_xy = 0` at `ρ`, while `i` admits a saddle (`Z_xx < 0 < Z_yy`). | The square lattice is unstable to shear (`|z| = 1`); the hexagonal lattice has a positive isotropic shear modulus. Lean: `MorleySmithFormal/EllipticStationarity`. |
+| 14.4 | `Θ_z(t) ≥ Θ_ρ(t)` for all `t > 0` (Montgomery), hence `Z(z, s) ≥ Z(ρ, s)` for all `s > 0` and `c(z) ≥ c(ρ)` (Rankin–Cassels–Ennola–Diananda), with equality only on the orbit of `ρ`. | Global ground state of 2D Wigner crystals (`s = ½`: `−1.96051578932` vs `−1.95013246000`) and Abrikosov vortex lattices (`β_A(ρ) = 1.15959526696` vs `β_A(i) = 1.18034059902`). |
+| 14.5 | At unit covolume in `d = 4, 8, 16, 24`: `Z_{D_4,unit}`, `Z_{E_8} = 240·2^{−s}ζ(s)ζ(s − 3)`, `Z_{E_8⊕E_8} = 480·2^{−s}ζ(s)ζ(s − 7)`, and `Z_{Λ_{24}} = (65520/691)·2^{−s}(ζ(s)ζ(s − 11) − L(Δ, s))` all lie below `Z_{ℤ^d}`. | `E_8` and `Λ_{24}` are universally optimal (Cohn–Kumar–Miller–Radchenko–Viazovska); in `d = 24`, Ramanujan's `τ(n)` governs the departure from `σ_{11}(n)` (`MorleySmithFormal/RamanujanCongruences`). |
+
+## Neutral sublattices and 2D ionic crystals (note 15, [`scripts/ionic_crystals.py`](scripts/ionic_crystals.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 15.1 | Every neutral charge assignment on `ℤ[i]/(1 + i)` or `ℤ[ω]/(1 − ω)` has energy `−2(q₀² + q₁²)(1 − 2^{1−s})ζ(s)L(s, χ₋₄)` or `−(3/2)(∑ q_r²)(1 − 3^{1−s})ζ(s)L(s, χ₋₃)` (mod-2/3 cosets, algebraic reductions, and mod-7 counterexample in `MorleySmithFormal/NeutralSublattices`). | Uniquely for `p = 2, 3`, neutrality collapses any multi-sublattice crystal to a single `L`-function product; fails at `p = 7`. |
+| 15.2 | `(1 − p^{1−s})ζ(s) → log p` as `s → 1`, so `M_sq(1) = −π log 2` and `M_hc(1) = −(π log 3)/√3`. | Charge neutrality cancels the `s = 1` divergence of `Z(z, s)`, leaving finite `1/r²` energies. |
+| 15.3 | At `s = ½`: `α_hc = 3(√3 − 1)\|ζ(½)\|L(½, χ₋₃) = 1.54221972…` and `−E_{AB₂}(½) = 3 α_hc = 4.62665917…`, matching direct real-space `C₃` and `C₆` neutral cluster summation. | Real-space electrostatics with zero monopole/dipole converges directly to the `L`-value product inside the critical strip. |
+| 15.4 | At fixed `r_nn = 1`, `α_sq(s) > α_hc(s)` (`1.61554263 > 1.54221972` at `s = ½`); at unit ion density (`r_nn,hc = 0.87738268`), `α_hc,unit(s) > α_sq(s)` (`1.75775037 > 1.61554263`), crossing at `r_hc/r_sq = 0.95461407`. | Coordination number (`4` vs `3`) favours square at fixed bond length; packing density favours honeycomb when bond lengths relax. |
+
+## Class-group L-functions and off-line zeros (note 16, [`scripts/class_group_lfunctions.py`](scripts/class_group_lfunctions.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 16.1 | For `D = −20` (`h = 2`): `Q₀(x, y) = x² + 5y²` represents `{1, 9} mod 20` and `Q₁(x, y) = 2x² + 2xy + 3y²` represents `{3, 7} mod 20` when coprime to `10` (Lean: `MorleySmithFormal/GenusSplitting`, plus `Cl(−20)` composition). | Two inequivalent planar orthorhombic lattices in the same quadratic field separate primes by genus characters. |
+| 16.2 | `Z_{Q₀}(s) + Z_{Q₁}(s) = 2ζ(s)L(s, χ₋₂₀)` and `Z_{Q₀}(s) − Z_{Q₁}(s) = 2L(s, χ₋₄)L(s, χ₅)`; at `s = 1`, the poles cancel to `π log(φ) / √5 = 0.6760847835`. | Symmetrised combinations of lattice Epstein zetas recover Dirichlet products; genus differences have finite `1/r²` Coulomb/potential limits. |
+| 16.3 | `Z_{Q₀}(s)` satisfies `Λ_{Q₀}(s) = Λ_{Q₀}(1 − s)` (`9.74 × 10⁻³¹`) yet breaks GRH (Davenport–Heilbronn): `53` zeros vs `39` on `Re s = ½` in `0.5 ≤ Im s ≤ 60`, with lowest off-line pair `s₁ = 0.9329696975 + 15.6682495313i` and `1 − s̄₁`. | Superimposing two distinct Euler products preserves `s ↔ 1 − s` duality while admitting off-critical-line spectral zeros. |
+| 16.4 | For `D = −23` (`h = 3`): `½(Z_{R₀} − Z_{R₁}) = L(s, χ₃) = L(s, η(z)η(23z)) = L(s, ρ)` (`S₃ = Gal(x³ − x − 1)`), with `a_p = tr ρ(Frob_p)` (`p < 1000`), `Z_{R₀}(2) − Z_{R₁}(2) = 1.349599389296`, and Stark/Kronecker value `L(1, η(z)η(23z)) = (2π/√23) log ε₂₃ = 0.368409320716` (`cubic_class_diff` in Lean). | A non-abelian three-class lattice ensemble isolates a weight-1 cuspidal `S₃` Artin sector whose `s = 1` difference energy is set by the cubic unit `ε₂₃`. |
+
+## Harmonic lattice sums, Hecke characters and periods (note 17, [`scripts/hecke_and_periods.py`](scripts/hecke_and_periods.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 17.1 | `ψ(a + bi) = (−1)^b (a + bi)²` on odd `a + b` (`0` on even) is `{±1, ±i}`-invariant and completely multiplicative on `ℤ[i]`, with `η(4z)⁶ = ¼ ∑ ψ(α) q^{N(α)}` (`n ≤ 4000`), `a_p = ±2(a² − b²)` on split primes (`|a_p| ≤ 2p`), and `Λ(s) = Λ(3 − s)` (`1.14 × 10⁻³¹`) (Lean: `MorleySmithFormal/GaussianHeckeChar`). | Weighting a square lattice sum by a quadratic angular harmonic yields a modular Hecke `L`-function obeying exact Ramanujan bounds. |
+| 17.2 | For `ℂ/ℤ[i]`, `ϖ = Γ(1/4)²/(2√(2π)) = 2 ∫₀¹ (1 − x⁴)^{−1/2} dx = 2.62205755429212`, `η(i) = √(ϖ/(√2 π)) = 0.768225422326`, `L(η(4z)⁶, 1) = ϖ²/(4π) = 0.547109903807`, and `L(η(4z)⁶, 2) = ϖ²/8 = 0.859398227253`. | Critical values of the quadratic harmonic `L`-function reduce to rational multiples of `ϖ²/π^{2−s}` (Damerell/Deligne). |
+| 17.3 | `K₄(x, y) = x⁴ + y⁴ − (3/4)(x² + y²)² = ¼ Re((x + iy)⁴)` (`GaussianHeckeChar`) generates `g₂(z) = η(z)⁴η(2z)²η(4z)⁴ = ¼ ∑′ (a + bi)⁴ q^{a²+b²}`, Hurwitz's sum `G₄ = 2ζ(4)E₄(i) = 4L(g₂, 4) = ϖ⁴/15 = 3.151212002154`, and critical values `ϖ⁴/(10π³)`, `ϖ⁴/(12π²)`, `ϖ⁴/(24π)`, `ϖ⁴/60`. | The 2D cubic/hexadecapole crystal-field potential evaluates to rational multiples of `ϖ⁴/π^{4−s}` across all four critical integers. |
+| 17.4 | Over the `609` split primes `p < 10000`, `a_p/(2p)` matches the CM arcsine law `1/(π√(1 − x²))` (`KS = 0.0164`); `L(η(4z)⁶, 3/2 + it)` has `15` simple critical-line zeros in `0 < t ≤ 25` (`t₁ = 4.2053204286`). | Split-prime angles equidistribute on `S¹` rather than following the non-CM Sato–Tate semicircle. |
+
+## Degree-two Siegel theta, Hurwitz multipoles and Ramanujan's tau (note 18, [`scripts/siegel_simplices_hurwitz.py`](scripts/siegel_simplices_hurwitz.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 18.1 | For `(u, v) ∈ ℤ[i]²` with Gram matrix `T = [[a, b], [b, c]]`, `ac − b² = (u₁v₂ − u₂v₁)²` is the squared double triangle area; `r₂^(2)(T)` vanishes off square determinants and equals Gauss's signed divisor count across `3,281` matrices (`MorleySmithFormal/SiegelSimplexArea`). | Degree-two Siegel theta series replace single-vector distances with two-body pair correlations and triangle areas. |
+| 18.2 | Orbit-averaging over `GL₂(ℤ)`-reduced forms gives `∑ r(T)/\|Aut(T)\| = σ₁(d)` (`1 ≤ d ≤ 25`), leading to `ζ(2s)ζ(2s−1)`, Dedekind's `ψ_Ded(d)` (`ζ(2s)ζ(2s−1)/ζ(4s)`), and Euler's `φ(d)` (`ζ(2s−1)/ζ(2s)`). | Triangle sublattices of index `d`, cyclic sublattices, and primitive ray directions form an exact zeta hierarchy. |
+| 18.3 | `G_{4k}(ℤ[i]) = 2ζ(4k)E_{4k}(i) = ((2ϖ)^{4k}/(4k)!) E_k` (`k=1..4`: `1/10, 3/10, 567/130, 43659/170`); `Δ(i) = ϖ^{12}/(64π^{12})` and `691` cancels out of `G₁₂ = 2ϖ^{12}/53625`. | Multipole crystal-field potentials at all spins `4k` evaluate via Hurwitz's elliptic Bernoulli numbers. |
+| 18.4 | `τ(n) ≡ σ₁₁(n) (mod 691)` and `(∑ τ(m)² m^{−s}) ζ(2s − 22) = ζ(s − 11)² L(s, Sym² Δ)` identically for `n ≤ 250` (`hecke_sq_euler_cancel`, `hecke_sq_recurrence` in `MorleySmithFormal/SiegelSimplexArea`). | Rankin–Selberg squaring of Ramanujan's eigenmode ties `Δ` directly back to `ζ(s)`. |
+| 18.5 | `q/Δ(q) = ∏(1 − q^m)^{−24} = ∑ p_{24}(k) q^k` (`p_{24}(k) > 0`) and `Δ(q)/q = ∏(1 − q^m)^{24} = ∑ τ(k+1) q^k` satisfy `∑_{j≤k} p_{24}(j) τ(k+1−j) = δ_{k,0}` (`k ≤ 60`); Dyson's `A₄` Vandermonde sum `(1/288) ∑ ∏_{i<j}(x_i − x_j)` over `x ∈ ℤ⁵`, `∑ x_i = 0`, `x_i ≡ i mod 5`, `∑ x_i² = 10n` reproduces `τ(n)` (`n ≤ 30`). | `1/Δ` is the partition function of `24` free bosonic oscillator towers (`∼ e^{4π√k}`), while `Δ` is its alternating fermionic/ghost reciprocal, mirroring `ζ(s)` vs `∑ μ(n)n^{−s}` and explaining why `τ(n)` oscillates in sign inside `\|τ(p)\| ≤ 2p^{11/2}`. |
+
+## Fermat hypersurfaces, Pham's simplices and lattice gluing (note 19, [`scripts/fermat_motives_simplices.py`](scripts/fermat_motives_simplices.py))
+
+| | Statement | In physical terms |
+|---|---|---|
+| 19.1 | Pham's join `K_{4,3} = μ₄ ∗ μ₄ ∗ μ₄` has `12` vertices, `48` edges, `64` triangles, `∂₁∂₂ = 0`, and `dim H̃₂ = 64 − 37 = 27 = (4 − 1)³` (`MorleySmithFormal/FermatSimplices`). | Combinatorial `2`-simplices realise the integral topological cycles of the Fermat quartic affine fibre. |
+| 19.2 | The `48` projective lines on `x₀⁴ + x₁⁴ + x₂⁴ + x₃⁴ = 0` over `ℚ(ζ₈)` span `NS(X)` with rank `20`, Lorentzian signature `(1, 19)`, and `det = −64`, gluing along `(ℤ/8)²` to `T(X) ≅ ⟨8⟩ ⊕ ⟨8⟩`. | K3 string compactification lattice data emerges directly from line intersections on the quartic surface. |
+| 19.3 | For all `45` odd primes `p < 200`, `#X(𝔽_p) = 1 + p² + h(p)p + a_p(η(4z)⁶)` (`h(p) ∈ {20, 2, −4}`, `#X(𝔽₅) = 0`), matching Hodge splits `(1, 19, 1)` on `X` and `(21, 141, 21)` on `Y ⊂ ℙ⁵` (`MorleySmithFormal/FermatSimplices`). | Arithmetic point counts isolate the transcendental `η(4z)⁶` factor (`L = ϖ²/8` at `s = 2`) from algebraic cycles. |
+
 ## Light and number (note 03, [`scripts/light.py`](scripts/light.py))
 
 | | Statement | In physical terms |

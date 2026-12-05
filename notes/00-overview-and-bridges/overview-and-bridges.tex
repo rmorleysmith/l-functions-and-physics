@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\input{../preamble}
+\renewcommand{\notenumber}{0}
+
+\title{Overview, recurring bridges and spectral map:\\ from modular characters to Fermat motives}
+\author{Richard Morley-Smith}
+\date{Note 00 \quad November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This companion guide maps the twenty notes in \repo{} and the twenty-three formal Lean~4 modules in \formal{} onto one connected structure.
+Rather than treating $L$-functions as isolated curiosities, the programme tracks five recurring mathematical bridges across physics and geometry: (1) Epstein zeta functions from two-body pair potentials to genus-two Koecher--Maass triangle sums; (2) Euler-product spectral rigidity (GUE level repulsion) vs.\ Davenport--Heilbronn off-line zeros; (3) the ascent from Dirichlet characters to Hecke Gr\"ossencharaktere and non-abelian $S_3$ Artin $L$-functions; (4) Ramanujan's $\Delta$ cusp form, $\tau(n) \equiv \sigma_{11}(n) \pmod{691}$, Rankin--Selberg squaring, and totients; and (5) Fermat hypersurfaces ($d=3 \to 4$), Pham's simplices, and elliptic periods.
+Every statement in the repository is graded transparently as formally proved in Lean, classical mathematics, physics, numerically asserted in Python, or open.
+\end{abstract}
+
+\section{How the series is organised}
+
+The twenty notes divide naturally into four tiers (Figure~\ref{f:map}), progressing from elementary modular arithmetic and classical waves to non-abelian Artin $L$-functions, higher-genus theta series, and K3 motives.
+In parallel, twenty-three Comparator-verified Lean~4 modules isolate clean algebraic and geometric cores so that the discrete arithmetic skeletons are machine-checked, while an independent Python test suite asserts every numerical constant, zero count, and trace identity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{overview-map}
+\caption{Four-tier architecture of Notes~00--19 and the three structural spines linking numerical verification (\repo) with machine-checked Lean~4 proofs (\formal).}
+\label{f:map}
+\end{figure}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llp{0.66\textwidth}@{}}
+\toprule
+Tier & Notes & Core mathematical \& physical theme \\
+\midrule
+I. Modular & 01--09 & $\SL(2,\Z)^{\mathrm{ab}}\cong\Z/12$, $\chi \bmod 12$, explicit trace formula, GUE, Fermat cubic \\
+II. Geometry & 10--15 & Light cone, 3D shells, Waldspurger, Bianconi entropy, $\rho$-minimum, ionic crystals \\
+III. Class groups & 16--17 & $D=-20$ off-line zeros, $D=-23$ $S_3$ form $\eta(z)\eta(23z)$, $\psi$ on $\Z[i]$ and $\varpi$ \\
+IV. Siegel \& motives & 18--19 & Degree-$2$ $\Theta^{(2)}$, Hurwitz $G_{4k}$, $\tau(n)^2$--$\zeta(s)$, Fermat quartic K3 \& Pham \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Five recurring bridges}
+
+\begin{enumerate}
+\item \textbf{Epstein zeta as the geometric backbone (Notes~02, 03, 14--18).}
+For a lattice $L$, $Z_L(s) = \sum'_{v\in L} \|v\|^{-2s}$ measures inverse-power pair interactions.
+When class number $h(D) = 1$, every planar $Z_L(s)$ collapses to $w_D (|D|/4)^{-s/2}\zeta(s)L(s,\chi_D)$ (note~14); neutrality modulo the ramified primes $1+i$ and $1-\omega$ cancels the $s=1$ divergence cleanly (note~15).
+At $h(D) > 1$ (note~16), ideal classes force linear combinations that produce both genus Dirichlet products ($D=-20$) and weight-$1$ non-abelian forms ($D=-23$).
+Stepping from vector lengths to vector pairs $(u, v) \in \Z[i]^2$ turns single-body Epstein sums into degree-$2$ Siegel theta counts of triangle Gram matrices $T = \bigl(\begin{smallmatrix}a & b \\ b & c\end{smallmatrix}\bigr)$ whose Koecher--Maass orbit average recovers $\zeta(2s)\zeta(2s-1)$ (note~18).
+
+\item \textbf{Spectral stability, GUE repulsion and Euler products (Notes~04, 07, 09, 16, Figure~\ref{f:spec}).}
+Individual Euler-product $L$-functions behave like irreducible normal modes: their zeros on $\mathrm{Re}\,s = \frac{1}{2}$ exhibit short-range GUE repulsion $(32/\pi^2)s^2 e^{-4s^2/\pi}$ (note~09), while four distinct characters of $\Q(\zeta_{12})$ behave like independent blocks whose combined spacings relax toward Poisson $e^{-s}$.
+Conversely, adding two distinct Dirichlet products \emph{without} projecting onto characters preserves $s \leftrightarrow 1-s$ symmetry yet breaks the Euler product: $Z_{x^2+5y^2}(s)$ already scatters $14$ zeros off $\mathrm{Re}\,s = \tfrac{1}{2}$ inside $0.5 \le \mathrm{Im}\,s \le 60$ (note~16).
+
+\item \textbf{From Dirichlet characters to Hecke and Artin $L$-functions (Notes~02, 06, 16, 17).}
+Quadratic Dirichlet characters $\chi_D$ count parity-weighted lattice shells (notes~02, 10--11).
+Replacing parity by cubic class-group symmetry ($D=-23$) produces $\eta(z)\eta(23z) = L(s, \rho)$, an irreducible $2$-dimensional $S_3$ Artin $L$-function whose Stark constant at $s=1$ is $(2\pi/\sqrt{23})\log\varepsilon_{23} = 0.368409320716$.
+Weighting Gaussian lattice sums by angular harmonics $(a+bi)^k$ creates infinite-order Hecke Gr\"ossencharaktere $\psi^k$ ($\eta(4z)^6$ and $g_2 = \eta(z)^4\eta(2z)^2\eta(4z)^4$, note~17) whose split-prime angles follow Hecke's CM arcsine law rather than non-CM Sato--Tate.
+
+\item \textbf{Ramanujan's $\Delta$, $\tau(n)$ mod $691$, Waldspurger and totients (Notes~01, 04, 10, 11, 14, 18).}
+The modular discriminant $\Delta = \eta^{24}$ anchors the entire series: its abelianisation generates the $12$ characters of $\SL(2,\Z)$ (note~01), it separates $Z_{\Lambda_{24}}$ from $\sigma_{11}(n)$ in $d=24$ (note~14), and at $z = i$ it satisfies $\Delta(i) = \varpi^{12}/(64\pi^{12})$ while cancelling the irregular prime $691$ in Hurwitz's multipole $G_{12}(\Z[i])$ (note~18).
+Ramanujan's multiplicative recurrence links $\tau(n)^2$ back to $\zeta(s-11)^2 L(s,\mathrm{Sym}^2\Delta)/\zeta(2s-22)$, while Waldspurger's theorem links 3D shell anisotropies $a(N)^2/N^{9/2}$ across all seven dyadic classes with universal ratio $1$ (note~11).
+
+\item \textbf{Fermat geometry ($d=3 \to 4$), simplices and periods (Notes~06, 17, 19).}
+Hypercharge anomaly cancellation on one Standard Model generation reduces to the Fermat cubic $x^3+y^3=z^3$ ($L$-function $\eta(3z)^2\eta(9z)^2$, note~06).
+Raising the degree to $d=4$ yields the Fermat quartic K3 surface: Pham's $3$-fold join $K_{4,3} = \mu_4 * \mu_4 * \mu_4$ has $12$ vertices, $48$ edges, $64$ triangles, and $\dim\tilde{H}_2 = 27$; its $48$ projective lines have signature $(1,19)$ and $\det = -64$, gluing along $(\Z/8)^2$ to the rank-$2$ transcendental lattice governed by $\eta(4z)^6$ and the lemniscate period $\varpi = 2.62205755429212$ ($L(\eta(4z)^6, 2) = \varpi^2/8 = 0.859398227253$, note~19).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{overview-spectral}
+\caption{The spectral-rigidity principle. Left: GUE Wigner spacing $(32/\pi^2)s^2 e^{-4s^2/\pi}$ for a single primitive $L$-function vs.\ Poisson spacing $e^{-s}$ for unseparated mixtures (note~09). Right: critical-line confinement of Euler-product spectra ($\zeta$, $L(\eta(4z)^6, \cdot)$, $L(\eta\eta_{23}, \cdot)$) contrasted with the certified off-line zero pair $0.932970 \pm 15.668250i \leftrightarrow 0.067030 + 15.668250i$ of the unprojected sum $Z_{x^2+5y^2}$ (note~16).}
+\label{f:spec}
+\end{figure}
+
+\begin{physical}
+Across all twenty notes, an empirical pattern emerges: symmetries of a geometric or physical lattice (point groups, genera, Galois actions) factor arithmetic observables into pure Euler-product $L$-functions whose critical values collapse onto powers of canonical geometric periods ($\pi$, $\log\phi$, $\log\varepsilon_{23}$, $\varpi$), while failure to project out distinct symmetry channels preserves functional duality ($s \leftrightarrow 1-s$) at the cost of spectral instability off $\mathrm{Re}\,s = \tfrac12$.
+\end{physical}
+
+\section*{Status of the statements}
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement & Grade\\
+\midrule
+Existence of Notes~00--19 and keystone constants $\zeta(4)$, $Z_{\Z[i]}(2)$, $L(1, S_3)$, $L(\eta(4z)^6,2)$, $G_4$ & \gradeComputed\\
+Four-tier structural map and five recurring bridges across Notes~01--19 & \gradeConvention\\
+GUE vs.\ Poisson spacing and Euler-product critical-line confinement vs.\ Davenport--Heilbronn off-line zeros & \gradeClassical, \gradeComputed\\
+Structural analogy between symmetry-projected $L$-functions and stable normal modes & \gradeOpen\\
+\bottomrule
+\end{tabular}
+\end{center}
+\gradelegend
+
+\begin{sloppypar}\noindent
+All checks are in \script{overview\_map.py}. See also \texttt{OVERVIEW.md} and \texttt{DERIVATIONS.md} in \repo.
+\end{sloppypar}
+
+\end{document}
