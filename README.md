@@ -124,6 +124,10 @@ pdf/        the built notes
   `MorleySmithFormal/FermatCubicModP`); the energies of the square frame (note 13,
   `MorleySmithFormal/SquareFrameEnergies`); and, as accompanying files without a Comparator-checked statement, the Hodge
   decomposition of the parabolic cohomology of `SL(2, ℤ)` (note 06, `tau-track/TauTrack/Cohomology`).
+  December 2026 additions in `tau-track/` include `HexagonalMinimum`, `WeilPositivityGRH`, `LiCriterionGRH`,
+  `OdlyzkoPoitou`, `SiegelTheta`, `SiegelSingularSeries`, and `TunnellBochererBSD`.
+- [morley-smith-workshop](https://github.com/rmorleysmith/morley-smith-workshop): the active Lean 4 working
+  notebook (`docs/FRAMEWORK.md`, DOI [10.5281/zenodo.24966434](https://doi.org/10.5281/zenodo.24966434)).
 - [fugue](https://github.com/rmorleysmith/fugue): the audit of the June 2026 exploration from which this
   work grew.
 
